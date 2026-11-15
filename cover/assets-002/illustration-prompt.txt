@@ -1,0 +1,8 @@
+Use case: scientific-educational.
+Asset type: conceptual scientific illustration for the upper-right of an Unpacked Seminar waiting slide, Session 002 about From AI for Biology to Virtual Cells.
+Primary request: a restrained scientific editorial illustration of a single eukaryotic cell as a partially opened translucent cutaway, with visible nucleus, a few organelles, delicate gene regulation network lines within the cell, and a short subtle DNA double helix leading toward it. Conceptual artwork, not scientific data.
+Style/medium: very fine forest-green pen-and-ink linework with delicate sage watercolor washes, one small muted terracotta accent, quiet academic hand-drawn aesthetic, coordinated with the provided computational mechanics reference.
+Composition: landscape 3:2, one compact cell centered, generous negative space on every side, suitable at 380 by 253 pixels. Background is uniform warm off-white #F7F6F1, visually seamless with the waiting slide. Cell is the main focus, scientifically recognizable, sparse and elegant. No text or labels, no numbers, no logos, no border, no gradient, no drop shadow, no 3D plastic/gloss, no photorealism. Do not include a mechanical mesh.
+Input role: the local reference computational-mechanics.png provides only the restrained linework, palette and background treatment, not its subject.
+
+Generated with the built-in imagegen tool on 2026-11-06.

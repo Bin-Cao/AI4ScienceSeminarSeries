@@ -29,24 +29,50 @@
       <div class="seminar-main"><div class="seminar-category">${escapeHTML(seminar.category)}</div><h3><a href="${href}">${escapeHTML(seminar.title)}</a></h3><p>${escapeHTML(seminar.description)}</p><span class="seminar-chip">${escapeHTML(seminar.topicNote)} · ${escapeHTML(seminar.status)}</span></div>
       <div class="seminar-speaker"><div class="speaker-avatar">${person(seminar.avatar, seminar.speaker)}</div><div><strong>${escapeHTML(seminar.speaker || t("speaker.soon"))}</strong><small>${escapeHTML(seminar.shortAffiliation || seminar.affiliation || t("speaker.inviting"))}</small></div></div>
       <div class="seminar-meta"><span>${icon("calendar")}${escapeHTML(seminar.date || t("date.short"))}</span><span>${icon("screen")}${escapeHTML(seminar.format || t("format.pending"))}</span></div>
-      <a class="seminar-detail-link" href="${href}" aria-label="${escapeHTML(t("card.aria", { id: seminar.id, title: seminar.title }))}">${t(seminar.completed ? "recap.read" : "card.open")}</a>
+      <a class="seminar-detail-link" href="${href}" aria-label="${escapeHTML(t("card.aria", { id: seminar.id, title: seminar.title }))}">${t(seminar.recapTitle ? "recap.read" : "card.open")}</a>
     </article>`;
   };
   const upcoming = content.seminars.filter((seminar) => !seminar.completed);
-  const past = content.seminars.filter((seminar) => seminar.completed);
+  const past = content.seminars.filter((seminar) => seminar.completed).sort((a, b) => (b.dateTime || b.id).localeCompare(a.dateTime || a.id));
   if (document.querySelector("#seminar-list")) document.querySelector("#seminar-list").innerHTML = upcoming.length ? upcoming.map(card).join("") : `<div class="empty-state"><h3>${t("sessions.none.title")}</h3><p>${t("sessions.none.text")}</p></div>`;
-  if (document.querySelector("#upcoming-count")) document.querySelector("#upcoming-count").textContent = String(upcoming.length).padStart(2, "0");
-  if (past.length && document.querySelector("#past-panel")) document.querySelector("#past-panel").innerHTML = past.map(card).join("");
-  const recapSection = document.querySelector("[data-latest-recap]");
-  if (recapSection) {
-    const recap = past.filter((seminar) => seminar.recapTitle).at(-1);
-    recapSection.hidden = !recap;
-    if (recap) {
-      recapSection.querySelector("[data-recap-attendance]").textContent = recap.attendance;
-      recapSection.querySelector("[data-recap-title]").textContent = recap.recapTitle;
-      recapSection.querySelector("[data-recap-summary]").textContent = recap.description;
-      recapSection.querySelector("[data-recap-link]").href = pageUrl(`./seminars/${encodeURIComponent(recap.id)}/index.html#recap`);
-    }
+  const archive = document.querySelector("#past-sessions");
+  if (archive) {
+    document.querySelector("#past-count").textContent = String(past.length).padStart(2, "0");
+    archive.innerHTML = past.map((seminar) => {
+      const href = escapeHTML(pageUrl(`./seminars/${encodeURIComponent(seminar.id)}/index.html`));
+      const recapHref = seminar.recapTitle ? `${href}#recap` : href;
+      const poster = safeAsset(seminar.poster);
+      return `<article class="archive-card" data-archive-id="${escapeHTML(seminar.id)}" aria-labelledby="archive-title-${escapeHTML(seminar.id)}">
+        <header class="archive-card-header"><span class="archive-volume mono">VOL. <strong>${escapeHTML(seminar.id)}</strong></span><span class="archive-status">${escapeHTML(seminar.status)}</span></header>
+        <div class="archive-card-body">
+          ${poster ? `<a class="archive-poster" href="${href}" aria-label="${escapeHTML(t("archive.poster", { id: seminar.id }))}"><img src="${escapeHTML(poster)}" alt="${escapeHTML(t("archive.poster", { id: seminar.id }))}" width="1060" height="1484" loading="lazy" decoding="async" /></a>` : ""}
+          <div class="archive-card-copy"><p class="seminar-category">${escapeHTML(seminar.category)}</p><h3 id="archive-title-${escapeHTML(seminar.id)}"><a href="${href}">${escapeHTML(seminar.title)}</a></h3><div class="archive-speaker"><div class="speaker-avatar">${person(seminar.avatar, seminar.speaker)}</div><div><strong>${escapeHTML(seminar.speaker)}</strong><span>${escapeHTML(seminar.shortAffiliation || seminar.affiliation)}</span></div></div><p class="archive-language">${escapeHTML(seminar.topicNote)}</p>${seminar.speakerBio ? `<p class="archive-speaker-bio"><strong>${t("archive.bio")}</strong>${escapeHTML(seminar.speakerBio)}</p>` : ""}</div>
+        </div>
+        <p class="archive-summary">${escapeHTML(seminar.description)}</p>
+        <footer class="archive-card-footer"><time datetime="${escapeHTML(seminar.dateTime)}">${escapeHTML(seminar.dateTime?.replaceAll("-", "."))}</time><a class="text-link" href="${recapHref}">${t(seminar.recapTitle ? "recap.read" : "episode.ended.action")}</a></footer>
+      </article>`;
+    }).join("");
+    const arrows = [...document.querySelectorAll("[data-archive-direction]")];
+    const updateArrows = () => {
+      const max = archive.scrollWidth - archive.clientWidth;
+      arrows.forEach((arrow) => { arrow.disabled = Number(arrow.dataset.archiveDirection) < 0 ? archive.scrollLeft <= 2 : archive.scrollLeft >= max - 2; });
+    };
+    const scrollArchive = (direction) => {
+      const cards = [...archive.children];
+      const positions = cards.map((item) => item.offsetLeft - cards[0].offsetLeft);
+      const current = positions.reduce((best, position, index) => Math.abs(position - archive.scrollLeft) < Math.abs(positions[best] - archive.scrollLeft) ? index : best, 0);
+      const target = direction === "start" ? 0 : direction === "end" ? cards.length - 1 : Math.max(0, Math.min(cards.length - 1, current + direction));
+      archive.scrollTo({ left: positions[target] || 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    };
+    arrows.forEach((arrow) => arrow.addEventListener("click", () => scrollArchive(Number(arrow.dataset.archiveDirection))));
+    archive.addEventListener("scroll", updateArrows, { passive: true });
+    archive.addEventListener("keydown", (event) => {
+      if (event.target !== archive || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      scrollArchive(event.key === "Home" ? "start" : event.key === "End" ? "end" : event.key === "ArrowLeft" ? -1 : 1);
+    });
+    new ResizeObserver(updateArrows).observe(archive);
+    updateArrows();
   }
   if (document.querySelector("#committee-grid")) {
     document.querySelector("#committee-grid").innerHTML = content.committee.filter(Boolean).map((member) => `<article class="committee-member confirmed-member" data-member-id="${escapeHTML(member.id)}">
@@ -80,27 +106,6 @@
       pauseButton.querySelector("span").textContent = t(paused ? "ack.resume" : "ack.pause");
     });
   }
-  const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
-  function selectTab(tab, focus = false) {
-    for (const item of tabs) {
-      const selected = item === tab;
-      item.classList.toggle("active", selected);
-      item.setAttribute("aria-selected", String(selected));
-      item.tabIndex = selected ? 0 : -1;
-      document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
-    }
-    if (focus) tab.focus();
-  }
-  tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => selectTab(tab));
-    tab.addEventListener("keydown", (event) => {
-      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-      event.preventDefault();
-      const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
-      selectTab(tabs[next], true);
-    });
-  });
-  document.querySelector("#back-upcoming")?.addEventListener("click", () => selectTab(tabs[0], true));
   const menuToggle = document.querySelector(".menu-toggle");
   const mobileNav = document.querySelector("#mobile-nav");
   function closeMenu() { mobileNav.hidden = true; menuToggle.setAttribute("aria-expanded", "false"); menuToggle.setAttribute("aria-label", t("nav.open")); }
