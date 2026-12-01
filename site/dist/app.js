@@ -88,7 +88,7 @@
     archive.innerHTML = past.map((seminar) => {
       const href = escapeHTML(pageUrl(`./seminars/${encodeURIComponent(seminar.id)}/index.html`));
       const recapHref = seminar.recapTitle ? `${href}#recap` : href;
-      const poster = safeAsset(seminar.poster);
+      const poster = safeAsset(seminar.posterThumbnail) || safeAsset(seminar.poster);
       return `<article class="archive-card" data-archive-id="${escapeHTML(seminar.id)}" aria-labelledby="archive-title-${escapeHTML(seminar.id)}">
         <header class="archive-card-header"><span class="archive-volume mono">VOL. <strong>${escapeHTML(seminar.id)}</strong></span><span class="archive-status">${escapeHTML(seminar.status)}</span></header>
         <div class="archive-card-body">

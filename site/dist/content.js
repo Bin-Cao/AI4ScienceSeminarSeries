@@ -1,6 +1,6 @@
 // 主要内容在这里维护。未确认的信息请保留 null，不要填写示例人物或虚构日期。
 window.SEMINAR_CONTENT = {
-  founder: { name: "曹斌", avatar: "./assets/committee/bin-cao.jpg", homepage: "https://www.caobin.asia/" },
+  founder: { name: "曹斌", avatar: "./assets/optimized/committee/bin-cao.webp", homepage: "https://www.caobin.asia/" },
   // 报名链接确认后填写；推荐讲者、共建与资助通过邮件联系。
   registrationUrl: null,
   speakerEmail: "bincao@hkust-gz.edu.cn",
@@ -8,9 +8,9 @@ window.SEMINAR_CONTENT = {
   wechat: { name: "SciMindBin", qrCode: "./assets/optimized/scimindbin.webp" },
   acknowledgements: [
     { id: "hkust", name: "香港科技大学", englishName: "The Hong Kong University of Science and Technology", logo: "./assets/optimized/institutions/hkust-classic.webp" },
-    { id: "cuhk", name: "香港中文大学", englishName: "The Chinese University of Hong Kong", logo: "./assets/optimized/institutions/cuhk.svg" },
-    { id: "tsinghua", name: "清华大学", englishName: "Tsinghua University", logo: "./assets/optimized/institutions/tsinghua.svg" },
-    { id: "ustc", name: "中国科学技术大学", englishName: "University of Science and Technology of China", logo: "./assets/optimized/institutions/ustc.svg" },
+    { id: "cuhk", name: "香港中文大学", englishName: "The Chinese University of Hong Kong", logo: "./assets/optimized/institutions/cuhk.webp" },
+    { id: "tsinghua", name: "清华大学", englishName: "Tsinghua University", logo: "./assets/optimized/institutions/tsinghua.webp" },
+    { id: "ustc", name: "中国科学技术大学", englishName: "University of Science and Technology of China", logo: "./assets/optimized/institutions/ustc.webp" },
     { id: "ntu", name: "南洋理工大学", englishName: "Nanyang Technological University, Singapore", logo: "./assets/optimized/institutions/ntu.webp" },
     { id: "ucl", name: "UCL · 伦敦大学学院", englishName: "University College London", logo: "./assets/institutions/ucl.svg" },
     { id: "unsw", name: "新南威尔士大学", englishName: "UNSW Sydney", logo: "./assets/optimized/institutions/unsw.webp" },
@@ -22,6 +22,7 @@ window.SEMINAR_CONTENT = {
       description: "首期圆满收官，100+ 位观众在线参与。清华大学王一铮分享 AI4PDEs 的方法与固体力学应用。",
       status: "已举办", topicNote: "第 1 期 · 中文报告", featured: false,
       dateTime: "2026-10-24", poster: "./assets/optimized/posters/seminar-001-unpacked-en.webp",
+      posterThumbnail: "./assets/optimized/posters/seminar-001-unpacked-en-thumb.webp",
       attendance: "100+",
       recapTitle: "首期圆满收官 共话智能计算力学",
       recapIntro: "2026年10月24日，研透论坛第一期通过腾讯会议顺利举办。清华大学工程力学系博士生王一铮带来《智能计算力学》，由曹斌邀请并主持，100+ 位观众在线参与。",
@@ -55,6 +56,7 @@ window.SEMINAR_CONTENT = {
       description: "从生物学基础模型到虚拟细胞，探讨细胞状态表征、多组学整合、基因扰动预测与细胞动态建模的技术路线和局限。",
       status: "已举办", topicNote: "第 2 期 · 中文报告", featured: false,
       dateTime: "2026-11-07", poster: "./assets/optimized/posters/seminar-002-en.webp",
+      posterThumbnail: "./assets/optimized/posters/seminar-002-en-thumb.webp",
       speaker: "赵正阳", affiliation: "北京大学前沿交叉学科研究院", shortAffiliation: "北京大学",
       speakerTitle: "博士生", speakerResearch: ["AI for Biology", "基因组学", "生物信息学"],
       avatar: "./assets/optimized/speakers/zhengyang-zhao.webp",
@@ -81,9 +83,10 @@ window.SEMINAR_CONTENT = {
       description: "一次液体分装后，天平的读数怎样改变下一轮分装量？任泽坤以 PUDA 为例，讲解智能体如何操作仪器，并把每条指令和测量结果对应起来。",
       status: "活动预告", topicNote: "第 3 期 · 中文报告", featured: true,
       poster: "./assets/optimized/posters/seminar-003-en.webp",
+      posterThumbnail: "./assets/optimized/posters/seminar-003-en-thumb.webp",
       speaker: "任泽坤", affiliation: "Berkeley Education Alliance for Research in Singapore（BEARS）", shortAffiliation: "BEARS",
       speakerTitle: "Junior Group Leader、PUDA 联合创始人", speakerResearch: ["AI 材料发现", "实验自动化"],
-      avatar: "./assets/speakers/zekun-ren.jpg",
+      avatar: "./assets/optimized/speakers/zekun-ren.webp",
       speakerBio: "任泽坤博士从事机器学习驱动的材料发现与实验自动化研究。他曾在新加坡–麻省理工学院科研联盟担任课题负责人，研究无机晶体的逆向设计。此后，他参与创办了材料科技公司 Xinterra，又共同创立了 PUDA，让 AI 智能体能够操作真实的实验设备。",
       hostId: "ruiming-zhu", dateTime: "2026-12-19", date: "2026年12月19日（周六）20:00（北京时间）", format: "腾讯会议",
       meetingNumber: "455-193-450", meetingUrl: "https://meeting.tencent.com/dm/9qJS6vnVKf2c", registrationUrl: null, completed: false,
@@ -108,7 +111,7 @@ window.SEMINAR_CONTENT = {
       "shortAffiliation": "华为诺亚方舟实验室",
       "title": "研究科学家",
       "role": "发起人 / 学术委员",
-      "avatar": "./assets/committee/bin-cao.jpg",
+      "avatar": "./assets/optimized/committee/bin-cao.webp",
       "research": [
         "科学智能体",
         "AI for Materials"
@@ -173,7 +176,7 @@ window.SEMINAR_CONTENT = {
       "shortAffiliation": "新南威尔士大学 · 律动造物",
       "title": "讲师；UNSW AI4Science（MASA Lab）研究组创始人；律动造物创始人兼首席执行官",
       "role": "学术委员",
-      "avatar": "./assets/committee/tong-xie.jpg",
+      "avatar": "./assets/optimized/committee/tong-xie.webp",
       "research": [
         "AI for Science",
         "RSI",
@@ -258,7 +261,7 @@ window.SEMINAR_CONTENT = {
       "title": "博士生",
       "role": "学术委员",
       "shortBio": "清华大学工程力学系博士生、清华大学未来学者，研究人工智能与物理计算的结合（Physical AI），重点关注 AI for PDEs 与计算固体力学。",
-      "avatar": "./assets/committee/yizheng-wang.jpeg",
+      "avatar": "./assets/optimized/committee/yizheng-wang.webp",
       "research": [
         "AI for PDEs",
         "计算固体力学"
