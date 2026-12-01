@@ -40,9 +40,20 @@
     const [next, ...later] = upcoming;
     if (next) {
       const fill = (field, value) => { feature.querySelector(`[data-next-${field}]`).textContent = value; };
-      feature.querySelector("#next-heading").textContent = next.title;
+      const heading = feature.querySelector("#next-heading");
+      heading.textContent = next.title;
+      if (next.titlePhrases?.join("") === next.title) {
+        heading.replaceChildren(...next.titlePhrases.map((phrase) => {
+          const span = document.createElement("span");
+          span.textContent = phrase;
+          return span;
+        }));
+      }
       fill("volume", `VOL. ${next.id}`);
       fill("speaker", next.speaker || t("speaker.soon"));
+      const avatar = feature.querySelector("[data-next-avatar]");
+      avatar.hidden = !next.avatar;
+      if (next.avatar) avatar.firstElementChild.src = safeAsset(next.avatar);
       fill("affiliation", next.shortAffiliation || next.affiliation || "");
       fill("description", next.description);
       fill("date", next.date || t("date.pending"));

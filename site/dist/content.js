@@ -77,6 +77,7 @@ window.SEMINAR_CONTENT = {
     },
     {
       id: "003", category: "AI × 实验自动化", title: "PUDA 如何将 AI 智能体接入真实实验",
+      titlePhrases: ["PUDA 如何将 ", "AI 智能体", "接入真实实验"],
       description: "一次液体分装后，天平的读数怎样改变下一轮分装量？任泽坤以 PUDA 为例，讲解智能体如何操作仪器，并把每条指令和测量结果对应起来。",
       status: "活动预告", topicNote: "第 3 期 · 中文报告", featured: true,
       poster: "./assets/optimized/posters/seminar-003-en.webp",
@@ -316,6 +317,7 @@ window.SEMINAR_CONTENT = {
     },
     "003": {
       category: "AI × LAB AUTOMATION", title: "How PUDA Connects AI Agents to Real Experiments",
+      titlePhrases: ["How PUDA Connects ", "AI Agents to ", "Real Experiments"],
       description: "After an instrument dispenses liquid, how does the balance reading change the next dispense? Zekun Ren follows one PUDA experiment from the agent’s command to the measured result.",
       status: "Upcoming", topicNote: "Session 3 · In Chinese", date: "19 Dec 2026, 20:00 Beijing (UTC+8)", format: "Tencent Meeting",
       speaker: "Zekun Ren", affiliation: "Berkeley Education Alliance for Research in Singapore (BEARS)",

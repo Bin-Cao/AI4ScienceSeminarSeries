@@ -1,0 +1,104 @@
+/* Keep the forum identity first, then give the current conversation a full-width spread. */
+.hero.container {
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  grid-template-areas: "heading art" "copy art";
+  align-items: start;
+  align-content: center;
+  column-gap: clamp(2rem, 6vw, 6rem);
+  row-gap: 1.1rem;
+  padding-block: clamp(2.4rem, 4.2vw, 4.5rem);
+}
+.hero-heading { grid-area: heading; align-self: end; padding: 0; }
+.hero-heading::after { content: none; }
+.hero-heading .hero-eyebrow { margin: 0 0 1.1rem; }
+.hero .hero-heading h1, :lang(en) .hero .hero-heading h1 {
+  font-size: clamp(2.5rem, 4.25vw, 4.3rem);
+  letter-spacing: -.045em;
+  line-height: 1.13;
+  white-space: normal;
+  text-wrap: balance;
+}
+.hero .hero-tagline { margin: .9rem 0 0; font-size: 1.06rem; color: var(--ink); }
+.hero .hero-copy { grid-area: copy; padding: 0; }
+.hero-copy .hero-description { font-size: 1rem; line-height: 1.65; }
+.hero-copy .hero-support { margin-top: .35rem; font-size: .9rem; line-height: 1.6; }
+.hero-copy .hero-actions { margin-top: 1.3rem; }
+.hero-copy .live-note { margin-top: 1.3rem; }
+.hero .hero-art {
+  grid-area: art;
+  align-self: stretch;
+  height: auto;
+  min-height: 320px;
+  max-width: none;
+  margin: 0;
+  background: #e7ebe0;
+  border: 1px solid #d6decc;
+}
+.hero-art .art-grid {
+  inset: 0;
+  background-size: 28px 28px;
+  background-image: linear-gradient(#75856d25 1px, transparent 1px), linear-gradient(90deg, #75856d25 1px, transparent 1px);
+  mask-image: none;
+  opacity: .55;
+}
+.hero .art-index { inset: 1rem 1.2rem auto; }
+.hero .art-caption { inset: auto 1.2rem .95rem; padding-top: .5rem; color: #475d48; }
+.topic-band .topic-band-inner { min-height: 64px; }
+.next-session { background: #173c33; color: #f5f3df; }
+
+.next-session [hidden] { display: none; }
+.next-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(275px, .85fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  padding-block: clamp(2.5rem, 4.5vw, 4.75rem);
+}
+.next-copy { min-width: 0; }
+.next-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; color: #dfedb2; font-size: 1.12rem; }
+.next-kicker .mono { font-size: .82rem; letter-spacing: .09em; border-left: 1px solid #799384; padding-left: 1rem; }
+.next-copy h2 { font-size: clamp(2.5rem, 4.7vw, 4.6rem); line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; margin: 1.2rem 0 1.6rem; color: #fff9ea; }
+.next-copy h2 > span { display: inline-block; white-space: pre-wrap; max-width: 100%; }
+:lang(zh) .next-copy h2 { line-height: 1.27; letter-spacing: -.025em; word-break: auto-phrase; }
+.next-speaker { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; font-size: 1.05rem; }
+.next-speaker strong { font-size: 1.5rem; font-weight: 600; }
+.next-speaker span, .next-description, .next-schedule p + p { color: #d0ddd1; }
+.next-person-photo { width: 48px; height: 48px; flex-shrink: 0; overflow: hidden; border-radius: 50%; }
+.next-person-photo img { width: 100%; height: 100%; object-fit: cover; }
+.next-description { max-width: 57ch; margin-top: .85rem; line-height: 1.8; font-size: 1.05rem; }
+.next-schedule { margin-top: 1.55rem; padding-top: 1.15rem; border-top: 1px solid #587468; line-height: 1.6; }
+.next-schedule p:first-child { font-size: clamp(1.1rem, 1.5vw, 1.4rem); font-weight: 600; }
+.next-schedule p + p { font-size: .95rem; margin-top: .25rem; }
+.next-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem; margin-top: 1.4rem; }
+.next-actions a { font-size: 1rem; }
+.next-actions .button { color: #153b30; background: #e0edbb; border-color: #e0edbb; }
+.next-actions .button:hover { background: #f1f6d9; }
+.next-actions .text-link { color: #fcf6e5; }
+.next-session :focus-visible { outline-color: #edf4be; }
+.next-poster { display: block; width: 100%; max-width: 370px; justify-self: end; }
+.next-poster img { display: block; width: 100%; height: auto; border: 1px solid #decfba; }
+.next-session #seminar-list { padding: 1.5rem 0 2rem; }
+.next-session #seminar-list:not([hidden]) { color: var(--ink); background: var(--paper); }
+#archive { padding-block: clamp(2rem, 4vw, 3.75rem); }
+#archive .archive-heading { margin-bottom: 1rem; }
+#archive .archive-heading h2 { font-size: clamp(1.5rem, 2.1vw, 2rem); }
+.archive-total > strong { font-size: 2rem; letter-spacing: -.04em; }
+.archive-total { flex-direction: row; align-items: center; gap: .65rem; padding-top: 0; }
+.archive-play { font-size: .875rem; padding: .5rem .7rem; color: var(--muted); }
+.archive-play:hover { text-decoration: underline; }
+@media (max-width: 780px) {
+  .hero.container { grid-template-columns: 1fr; grid-template-areas: "heading" "copy" "art"; gap: .95rem; padding-block: 1.75rem; }
+  .hero .hero-heading h1, :lang(en) .hero .hero-heading h1 { font-size: clamp(1.75rem, 6.5vw, 2.75rem); }
+  .hero .hero-art { min-height: 0; height: clamp(185px, 34vw, 255px); margin-top: .4rem; }
+  .hero .art-index { inset: .7rem .8rem auto; }
+  .hero .art-caption { inset: auto .8rem .55rem; }
+  .hero-copy .hero-actions, .hero-copy .live-note { margin-top: .9rem; }
+  .hero .hero-tagline { font-size: .94rem; }
+}
+@media (max-width: 680px) {
+  .next-feature { grid-template-columns: 1fr; gap: 1.6rem; padding-block: 1.75rem; }
+  .next-copy h2 { font-size: clamp(2.1rem, 8.5vw, 3rem); margin: 1rem 0; }
+  .next-description { font-size: 1rem; }
+  .next-poster { justify-self: center; max-width: 330px; }
+  .archive-total > span { max-width: none; }
+}
