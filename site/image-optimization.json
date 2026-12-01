@@ -244,6 +244,17 @@
       "optimizedSha256": "96a97d98b71edbd8f3c10eeed240f1db0d95ea14f571c76252bb75b9c99c884f"
     },
     {
+      "source": "assets/speakers/zekun-ren.jpg",
+      "target": "assets/speakers/zekun-ren.jpg",
+      "width": 277,
+      "height": 156,
+      "originalBytes": 8964,
+      "optimizedBytes": 8964,
+      "mode": "original already compact",
+      "sourceSha256": "c27726cb23fa13704211b0760752616db39fd27cc4957d65877a9e0b625bd236",
+      "optimizedSha256": "c27726cb23fa13704211b0760752616db39fd27cc4957d65877a9e0b625bd236"
+    },
+    {
       "source": "assets/committee/yuquan-li-research-office.png",
       "target": "assets/optimized/committee/yuquan-li-research-office.webp",
       "width": 1024,
@@ -297,6 +308,17 @@
       "mode": "WebP quality 94, original dimensions",
       "sourceSha256": "c194f771b24cdbc68bfc0e9cbb529fb13a9c95b05622ca7443b9d3df087d1b1b",
       "optimizedSha256": "1f7afdfeb0cb21da9523458486806db034cd1e3827c60a164fe14d6e8ed58610"
+    },
+    {
+      "source": "assets/posters/seminar-003-en.png",
+      "target": "assets/optimized/posters/seminar-003-en.webp",
+      "width": 1060,
+      "height": 1484,
+      "originalBytes": 2531889,
+      "optimizedBytes": 412624,
+      "mode": "WebP quality 94, original dimensions",
+      "sourceSha256": "212bad2ddfd869c287081ae392f601c545123ebb1f6309dba3e2dd74a59ac370",
+      "optimizedSha256": "6b8b1387427071f7e2d9f57ed66df506390665c3e38abe7d726f0fc4d0d8aeb6"
     },
     {
       "source": "assets/speakers/zhengyang-zhao.jpeg",

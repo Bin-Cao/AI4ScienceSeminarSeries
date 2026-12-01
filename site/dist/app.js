@@ -32,9 +32,45 @@
       <a class="seminar-detail-link" href="${href}" aria-label="${escapeHTML(t("card.aria", { id: seminar.id, title: seminar.title }))}">${t(seminar.recapTitle ? "recap.read" : "card.open")}</a>
     </article>`;
   };
-  const upcoming = content.seminars.filter((seminar) => !seminar.completed);
+  const upcoming = content.seminars.filter((seminar) => !seminar.completed)
+    .sort((a, b) => (a.dateTime || "9999").localeCompare(b.dateTime || "9999") || a.id.localeCompare(b.id));
   const past = content.seminars.filter((seminar) => seminar.completed).sort((a, b) => (b.dateTime || b.id).localeCompare(a.dateTime || a.id));
-  if (document.querySelector("#seminar-list")) document.querySelector("#seminar-list").innerHTML = upcoming.length ? upcoming.map(card).join("") : `<div class="empty-state"><h3>${t("sessions.none.title")}</h3><p>${t("sessions.none.text")}</p></div>`;
+  const feature = document.querySelector(".next-session");
+  if (feature) {
+    const [next, ...later] = upcoming;
+    if (next) {
+      const fill = (field, value) => { feature.querySelector(`[data-next-${field}]`).textContent = value; };
+      feature.querySelector("#next-heading").textContent = next.title;
+      fill("volume", `VOL. ${next.id}`);
+      fill("speaker", next.speaker || t("speaker.soon"));
+      fill("affiliation", next.shortAffiliation || next.affiliation || "");
+      fill("description", next.description);
+      fill("date", next.date || t("date.pending"));
+      fill("language", next.topicNote);
+      fill("platform", [next.format, next.meetingNumber].filter(Boolean).map((part) => ` · ${part}`).join(""));
+      feature.querySelectorAll("[data-next-detail]").forEach((link) => { link.href = pageUrl(`./seminars/${next.id}/index.html`); });
+      const poster = feature.querySelector(".next-poster");
+      poster.hidden = !next.poster;
+      if (next.poster) {
+        poster.firstElementChild.src = safeAsset(next.poster);
+        poster.firstElementChild.alt = t("archive.poster", { id: next.id });
+      }
+      const join = feature.querySelector("[data-next-join]");
+      const meeting = safeLink(next.meetingUrl);
+      join.hidden = !meeting;
+      if (meeting) join.href = meeting;
+      else join.removeAttribute("href");
+      const list = feature.querySelector("#seminar-list");
+      list.hidden = !later.length;
+      list.innerHTML = later.map(card).join("");
+    } else {
+      feature.querySelector(".next-feature").hidden = true;
+      const list = feature.querySelector("#seminar-list");
+      list.hidden = false;
+      list.innerHTML = `<div class="empty-state"><h2 id="next-empty-title">${t("sessions.none.title")}</h2><p>${t("sessions.none.text")}</p></div>`;
+      feature.setAttribute("aria-labelledby", "next-empty-title");
+    }
+  }
   const archive = document.querySelector("#past-sessions");
   if (archive) {
     document.querySelector("#past-count").textContent = String(past.length).padStart(2, "0");
@@ -57,12 +93,16 @@
       const max = archive.scrollWidth - archive.clientWidth;
       arrows.forEach((arrow) => { arrow.disabled = Number(arrow.dataset.archiveDirection) < 0 ? archive.scrollLeft <= 2 : archive.scrollLeft >= max - 2; });
     };
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const scrollArchive = (direction) => {
       const cards = [...archive.children];
-      const positions = cards.map((item) => item.offsetLeft - cards[0].offsetLeft);
+      if (!cards.length) return;
+      const max = archive.scrollWidth - archive.clientWidth;
+      const positions = [...new Set(cards.map((item) => Math.min(max, item.offsetLeft - cards[0].offsetLeft)))];
       const current = positions.reduce((best, position, index) => Math.abs(position - archive.scrollLeft) < Math.abs(positions[best] - archive.scrollLeft) ? index : best, 0);
-      const target = direction === "start" ? 0 : direction === "end" ? cards.length - 1 : Math.max(0, Math.min(cards.length - 1, current + direction));
-      archive.scrollTo({ left: positions[target] || 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      const last = positions.length - 1;
+      const target = direction === "start" ? 0 : direction === "end" ? last : Math.max(0, Math.min(last, current + direction));
+      archive.scrollTo({ left: positions[target], behavior: motion.matches ? "instant" : "smooth" });
     };
     arrows.forEach((arrow) => arrow.addEventListener("click", () => scrollArchive(Number(arrow.dataset.archiveDirection))));
     archive.addEventListener("scroll", updateArrows, { passive: true });
@@ -73,6 +113,33 @@
     });
     new ResizeObserver(updateArrows).observe(archive);
     updateArrows();
+    const play = document.querySelector("[data-archive-play]");
+    if (past.length > 1) {
+      let playing = !motion.matches;
+      let onScreen = false;
+      let hovering = false;
+      let timer;
+      const schedule = () => {
+        clearTimeout(timer);
+        play.textContent = t(playing ? "archive.pause" : "archive.play");
+        if (!playing || !onScreen || document.hidden || hovering || archive.contains(document.activeElement)) return;
+        timer = setTimeout(() => {
+          scrollArchive(archive.scrollLeft >= archive.scrollWidth - archive.clientWidth - 2 ? "start" : 1);
+          schedule();
+        }, 6500);
+      };
+      play.hidden = false;
+      play.addEventListener("click", () => { playing = !playing; schedule(); });
+      archive.addEventListener("pointerenter", (event) => { hovering = event.pointerType === "mouse"; schedule(); });
+      archive.addEventListener("pointerleave", () => { hovering = false; schedule(); });
+      archive.addEventListener("focusin", schedule);
+      archive.addEventListener("focusout", () => setTimeout(schedule, 0));
+      archive.addEventListener("scroll", schedule, { passive: true });
+      document.addEventListener("visibilitychange", schedule);
+      motion.addEventListener("change", () => { playing = !motion.matches; schedule(); });
+      new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; schedule(); }).observe(archive);
+      schedule();
+    }
   }
   if (document.querySelector("#committee-grid")) {
     document.querySelector("#committee-grid").innerHTML = content.committee.filter(Boolean).map((member) => `<article class="committee-member confirmed-member" data-member-id="${escapeHTML(member.id)}">

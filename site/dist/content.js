@@ -76,13 +76,25 @@ window.SEMINAR_CONTENT = {
       ]
     },
     {
-      id: "003", category: "AI × PHYSICAL SCIENCE", title: "发现物质世界的新可能",
-      description: "物理约束怎么加，计算结果怎么验，方法怎样用于真实的科学问题。",
-      status: "规划中", topicNote: "拟议方向", featured: false,
-      speaker: null, affiliation: null, avatar: null, date: null, format: null,
-      speakerBio: null, host: { name: null, affiliation: null, avatar: null, bio: null },
-      registrationUrl: null, completed: false,
-      detail: "拟关注人工智能如何帮助理解物质世界，讨论物理约束、材料发现与科学计算中的研究问题。该议题为规划方向，讲者及最终主题尚未确定。"
+      id: "003", category: "AI × 实验自动化", title: "PUDA 如何将 AI 智能体接入真实实验",
+      description: "一次液体分装后，天平的读数怎样改变下一轮分装量？任泽坤以 PUDA 为例，讲解智能体如何操作仪器，并把每条指令和测量结果对应起来。",
+      status: "活动预告", topicNote: "第 3 期 · 中文报告", featured: true,
+      poster: "./assets/optimized/posters/seminar-003-en.webp",
+      speaker: "任泽坤", affiliation: "Berkeley Education Alliance for Research in Singapore（BEARS）", shortAffiliation: "BEARS",
+      speakerTitle: "Junior Group Leader、PUDA 联合创始人", speakerResearch: ["AI 材料发现", "实验自动化"],
+      avatar: "./assets/speakers/zekun-ren.jpg",
+      speakerBio: "任泽坤博士从事机器学习驱动的材料发现与实验自动化研究。他曾在新加坡–麻省理工学院科研联盟担任课题负责人，研究无机晶体的逆向设计。此后，他参与创办了材料科技公司 Xinterra，又共同创立了 PUDA，让 AI 智能体能够操作真实的实验设备。",
+      hostId: "ruiming-zhu", dateTime: "2026-12-19", date: "2026年12月19日（周六）20:00（北京时间）", format: "腾讯会议",
+      meetingNumber: "455-193-450", meetingUrl: "https://meeting.tencent.com/dm/9qJS6vnVKf2c", registrationUrl: null, completed: false,
+      registrationNote: "12 月 19 日（周六）20:00 开讲，腾讯会议室开放时段为 19:30–21:30，均为北京时间（UTC+8）。",
+      detail: "实验室仪器接口各异，AI 智能体怎样运行实验，并用结果决定下一步？PUDA 通过统一的命令行接口接入仪器，由设备驱动校验参数并执行，再把指令、样品和测量结果关联到同一次实验。\n\n本报告以液体分装为例，说明如何根据称重结果逐轮调整分装量，并分享设备报错、人工审批和数据追溯的实践。",
+      outcome: "用一台仪器和一个可测指标，搭建一个能追溯每轮操作和结果的实验闭环。",
+      audience: "无特殊背景要求", keywords: ["PUDA", "自驱动实验室", "AI 智能体", "实验自动化"],
+      takeaways: [
+        { title: "不同仪器怎样接收同一套命令？", text: "看一条分装指令如何传给设备驱动，以及驱动如何在执行前校验参数。" },
+        { title: "下一轮该分装多少？", text: "从天平读数出发，看上一轮的称重结果如何影响下一轮的分装量。" },
+        { title: "设备报错后，怎样查清发生了什么？", text: "讨论何时需要人工审批，以及怎样从运行日志找回同一次实验的指令、样品与测量结果。" }
+      ]
     }
   ],
   // 公开资料集中保存在 dist；原始 Word 文档仅保留在本地的学术委员会目录。
@@ -220,6 +232,7 @@ window.SEMINAR_CONTENT = {
     },
     {
       "id": "ruiming-zhu",
+      "shortBio": "朱睿明是南洋理工大学材料科学与工程学院博士后研究员，研究如何利用生成式 AI 设计晶体结构，并预测候选材料的可合成性。",
       "name": "朱睿明",
       "englishName": "Ruiming Zhu",
       "affiliation": "南洋理工大学材料科学与工程学院",
@@ -302,10 +315,22 @@ window.SEMINAR_CONTENT = {
       ]
     },
     "003": {
-      title: "New possibilities in the physical world",
-      description: "Physical constraints, computational validation, and putting methods to work on real scientific questions.",
-      status: "Planned", topicNote: "Proposed direction",
-      detail: "A proposed conversation on how AI can help us understand the physical world, with research questions around physical constraints, materials discovery, and scientific computing. This is a planning direction; the speaker and final topic have not yet been confirmed."
+      category: "AI × LAB AUTOMATION", title: "How PUDA Connects AI Agents to Real Experiments",
+      description: "After an instrument dispenses liquid, how does the balance reading change the next dispense? Zekun Ren follows one PUDA experiment from the agent’s command to the measured result.",
+      status: "Upcoming", topicNote: "Session 3 · In Chinese", date: "19 Dec 2026, 20:00 Beijing (UTC+8)", format: "Tencent Meeting",
+      speaker: "Zekun Ren", affiliation: "Berkeley Education Alliance for Research in Singapore (BEARS)",
+      speakerTitle: "Junior Group Leader · Co-founder of PUDA", speakerResearch: ["AI for materials discovery", "Laboratory automation"],
+      speakerBio: "Zekun Ren works on machine learning for materials discovery and laboratory automation. As a principal investigator at the Singapore–MIT Alliance for Research and Technology, he studied the inverse design of inorganic crystals. He went on to co-found Xinterra, a materials technology company, and PUDA, which connects AI agents to physical instruments.",
+      hostName: "Raymond (Ruiming) Zhu",
+      registrationNote: "The talk starts at 20:00 on Saturday, 19 December. The Tencent Meeting room is open from 19:30 to 21:30, Beijing time (UTC+8).",
+      detail: "Laboratory instruments have different interfaces. How can an AI agent run an experiment and use the result to decide what to do next? PUDA provides a common command-line interface. Device drivers validate the parameters and execute each command. The command, sample and measurement are then linked to the same run.\n\nUsing liquid dispensing as an example, Ren will show how successive balance readings guide adjustments to the amount dispensed. He will also discuss how to handle instrument errors, where to require human approval and how to trace a result through the run log.",
+      outcome: "Build a feedback loop around one instrument and one measurable quantity, with a record of what happened in each round.",
+      audience: "No specific background required", keywords: ["PUDA", "Self-driving laboratories", "AI agents", "Laboratory automation"],
+      takeaways: [
+        { title: "How do different instruments accept a common set of commands?", text: "Follow a dispensing command to the device driver and see where the driver checks its parameters before execution." },
+        { title: "How much should the instrument dispense next?", text: "See how the mass measured after one dispense informs the amount requested in the next round." },
+        { title: "What happens when an instrument reports an error?", text: "Discuss when a person needs to approve an action and how the log links commands, samples and measurements to a particular run." }
+      ]
     }
   };
   const committee = {
@@ -340,6 +365,7 @@ window.SEMINAR_CONTENT = {
       "bio": "Rui Jiao received his PhD from the Department of Computer Science and Technology at Tsinghua University, supervised by Professor Yang Liu. His research focuses on geometric deep learning and generative models, with applications of AI in materials science and life sciences.\n\nHis representative work includes the crystal diffusion model DiffCSP and the 3D molecular pretraining model EPT, published at NeurIPS and in Nature Communications, respectively. His work has received over 2,000 citations on Google Scholar. During his doctoral studies, he completed research internships at Microsoft Research Cambridge, Alibaba DAMO Academy, and Tongyi Lab. He received Tsinghua University’s Outstanding Graduate and Outstanding Doctoral Dissertation awards."
     },
     "ruiming-zhu": {
+      "shortBio": "Zhu is a postdoctoral research fellow at Nanyang Technological University’s School of Materials Science and Engineering. He uses generative AI to design crystal structures and studies how to predict whether candidate materials can be synthesized.",
       "name": "Ruiming Zhu",
       "affiliation": "School of Materials Science and Engineering, Nanyang Technological University",
       "shortAffiliation": "Nanyang Technological University",
@@ -420,5 +446,5 @@ window.SEMINAR_CONTENT.seminars.forEach((seminar) => {
   const speaker = members.find((member) => member?.id === seminar.speakerId);
   const host = members.find((member) => member?.id === seminar.hostId);
   if (speaker) Object.assign(seminar, { speaker: speaker.name, affiliation: speaker.affiliation, shortAffiliation: speaker.shortAffiliation, speakerTitle: speaker.title, speakerResearch: speaker.research, avatar: speaker.avatar, speakerBio: speaker.bio });
-  if (host) seminar.host = { name: host.name, affiliation: host.affiliation, title: host.title, research: host.research, avatar: host.avatar, bio: host.shortBio || host.bio };
+  if (host) seminar.host = { name: seminar.hostName || host.name, affiliation: host.affiliation, title: host.title, research: host.research, avatar: host.avatar, bio: host.shortBio || host.bio };
 });
