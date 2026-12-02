@@ -38,8 +38,20 @@
   const feature = document.querySelector(".next-session");
   if (feature) {
     const [next, ...later] = upcoming;
+    const preview = document.querySelector("[data-next-preview]");
+    preview.hidden = !next;
     if (next) {
       const fill = (field, value) => { feature.querySelector(`[data-next-${field}]`).textContent = value; };
+      const setDate = (date) => {
+        date.textContent = next.date || t("date.pending");
+        if (next.dateTime) date.dateTime = next.dateTime;
+        else date.removeAttribute("datetime");
+      };
+      const sessionUrl = pageUrl(`./seminars/${encodeURIComponent(next.id)}/index.html`);
+      preview.querySelector("[data-next-preview-link]").href = sessionUrl;
+      preview.querySelector("[data-next-preview-title]").textContent = next.title;
+      preview.querySelector("[data-next-preview-volume]").textContent = `VOL. ${next.id}`;
+      setDate(preview.querySelector("[data-next-preview-date]"));
       const heading = feature.querySelector("#next-heading");
       heading.textContent = next.title;
       if (next.titlePhrases?.join("") === next.title) {
@@ -56,10 +68,10 @@
       if (next.avatar) avatar.firstElementChild.src = safeAsset(next.avatar);
       fill("affiliation", next.shortAffiliation || next.affiliation || "");
       fill("description", next.description);
-      fill("date", next.date || t("date.pending"));
+      setDate(feature.querySelector("[data-next-date]"));
       fill("language", next.topicNote);
       fill("platform", [next.format, next.meetingNumber].filter(Boolean).map((part) => ` · ${part}`).join(""));
-      feature.querySelectorAll("[data-next-detail]").forEach((link) => { link.href = pageUrl(`./seminars/${next.id}/index.html`); });
+      feature.querySelectorAll("[data-next-detail]").forEach((link) => { link.href = sessionUrl; });
       const poster = feature.querySelector(".next-poster");
       poster.hidden = !next.poster;
       if (next.poster) {
@@ -84,24 +96,32 @@
   }
   const archive = document.querySelector("#past-sessions");
   if (archive) {
-    document.querySelector("#past-count").textContent = String(past.length).padStart(2, "0");
+    document.querySelector("#past-count").textContent = past.length;
     archive.innerHTML = past.map((seminar) => {
       const href = escapeHTML(pageUrl(`./seminars/${encodeURIComponent(seminar.id)}/index.html`));
       const recapHref = seminar.recapTitle ? `${href}#recap` : href;
       const poster = safeAsset(seminar.posterThumbnail) || safeAsset(seminar.poster);
       return `<article class="archive-card" data-archive-id="${escapeHTML(seminar.id)}" aria-labelledby="archive-title-${escapeHTML(seminar.id)}">
         <header class="archive-card-header"><span class="archive-volume mono">VOL. <strong>${escapeHTML(seminar.id)}</strong></span><span class="archive-status">${escapeHTML(seminar.status)}</span></header>
-        <div class="archive-card-body">
-          ${poster ? `<a class="archive-poster" href="${href}" aria-label="${escapeHTML(t("archive.poster", { id: seminar.id }))}"><img src="${escapeHTML(poster)}" alt="${escapeHTML(t("archive.poster", { id: seminar.id }))}" width="1060" height="1484" loading="lazy" decoding="async" /></a>` : ""}
-          <div class="archive-card-copy"><p class="seminar-category">${escapeHTML(seminar.category)}</p><h3 id="archive-title-${escapeHTML(seminar.id)}"><a href="${href}">${escapeHTML(seminar.title)}</a></h3><div class="archive-speaker"><div class="speaker-avatar">${person(seminar.avatar, seminar.speaker)}</div><div><strong>${escapeHTML(seminar.speaker)}</strong><span>${escapeHTML(seminar.shortAffiliation || seminar.affiliation)}</span></div></div><p class="archive-language">${escapeHTML(seminar.topicNote)}</p>${seminar.speakerBio ? `<p class="archive-speaker-bio"><strong>${t("archive.bio")}</strong>${escapeHTML(seminar.speakerBio)}</p>` : ""}</div>
+        <div class="archive-card-body${poster ? "" : " without-poster"}">
+          ${poster ? `<a class="archive-poster" href="${href}" aria-label="${escapeHTML(t("archive.poster", { id: seminar.id }))}"><img src="${escapeHTML(poster)}" alt="" width="1060" height="1484" loading="lazy" decoding="async" /></a>` : ""}
+          <div class="archive-card-copy">
+            <p class="seminar-category">${escapeHTML(seminar.category)}</p>
+            <h3 id="archive-title-${escapeHTML(seminar.id)}"><a href="${href}">${escapeHTML(seminar.title)}</a></h3>
+            <div class="archive-speaker"><div class="speaker-avatar">${person(seminar.avatar, seminar.speaker)}</div><div><strong>${escapeHTML(seminar.speaker)}</strong><span>${escapeHTML(seminar.shortAffiliation || seminar.affiliation)}</span></div></div>
+            <p class="archive-language">${escapeHTML(seminar.topicNote)}</p>
+            ${seminar.speakerBio ? `<p class="archive-speaker-bio"><strong>${t("archive.bio")}</strong>${escapeHTML(seminar.speakerBio)}</p>` : ""}
+          </div>
         </div>
         <p class="archive-summary">${escapeHTML(seminar.description)}</p>
         <footer class="archive-card-footer"><time datetime="${escapeHTML(seminar.dateTime)}">${escapeHTML(seminar.dateTime?.replaceAll("-", "."))}</time><a class="text-link" href="${recapHref}">${t(seminar.recapTitle ? "recap.read" : "episode.ended.action")}</a></footer>
       </article>`;
     }).join("");
-    const arrows = [...document.querySelectorAll("[data-archive-direction]")];
+    const navigation = document.querySelector(".archive-navigation");
+    const arrows = [...navigation.querySelectorAll("[data-archive-direction]")];
     const updateArrows = () => {
       const max = archive.scrollWidth - archive.clientWidth;
+      navigation.hidden = max <= 2;
       arrows.forEach((arrow) => { arrow.disabled = Number(arrow.dataset.archiveDirection) < 0 ? archive.scrollLeft <= 2 : archive.scrollLeft >= max - 2; });
     };
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -122,8 +142,6 @@
       event.preventDefault();
       scrollArchive(event.key === "Home" ? "start" : event.key === "End" ? "end" : event.key === "ArrowLeft" ? -1 : 1);
     });
-    new ResizeObserver(updateArrows).observe(archive);
-    updateArrows();
     const play = document.querySelector("[data-archive-play]");
     if (past.length > 1) {
       let playing = !motion.matches;
@@ -133,7 +151,7 @@
       const schedule = () => {
         clearTimeout(timer);
         play.textContent = t(playing ? "archive.pause" : "archive.play");
-        if (!playing || !onScreen || document.hidden || hovering || archive.contains(document.activeElement)) return;
+        if (!playing || !onScreen || navigation.hidden || document.hidden || hovering || archive.parentElement.contains(document.activeElement)) return;
         timer = setTimeout(() => {
           scrollArchive(archive.scrollLeft >= archive.scrollWidth - archive.clientWidth - 2 ? "start" : 1);
           schedule();
@@ -143,14 +161,16 @@
       play.addEventListener("click", () => { playing = !playing; schedule(); });
       archive.addEventListener("pointerenter", (event) => { hovering = event.pointerType === "mouse"; schedule(); });
       archive.addEventListener("pointerleave", () => { hovering = false; schedule(); });
-      archive.addEventListener("focusin", schedule);
-      archive.addEventListener("focusout", () => setTimeout(schedule, 0));
+      archive.parentElement.addEventListener("focusin", schedule);
+      archive.parentElement.addEventListener("focusout", () => setTimeout(schedule, 0));
       archive.addEventListener("scroll", schedule, { passive: true });
       document.addEventListener("visibilitychange", schedule);
       motion.addEventListener("change", () => { playing = !motion.matches; schedule(); });
       new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; schedule(); }).observe(archive);
+      new ResizeObserver(() => { updateArrows(); schedule(); }).observe(archive);
       schedule();
     }
+    updateArrows();
   }
   if (document.querySelector("#committee-grid")) {
     document.querySelector("#committee-grid").innerHTML = content.committee.filter(Boolean).map((member) => `<article class="committee-member confirmed-member" data-member-id="${escapeHTML(member.id)}">
@@ -164,8 +184,25 @@
     </article>`).join("");
     document.querySelector("#committee-note").textContent = t("people.count", { count: content.committee.filter(Boolean).length });
   }
-  if (document.querySelector("#founder-name")) document.querySelector("#founder-name").textContent = content.founder.name;
-  if (document.querySelector("#founder-avatar")) document.querySelector("#founder-avatar").innerHTML = person(content.founder.avatar, content.founder.name);
+  if (document.querySelector(".founder-section")) {
+    const { name, avatar, homepage } = content.founder;
+    const profile = content.committee.find((member) => member?.id === "bin-cao");
+    document.querySelector("#founder-name").textContent = name;
+    const portrait = document.querySelector("#founder-avatar img");
+    const portraitSource = safeAsset(avatar);
+    if (portraitSource) portrait.src = portraitSource;
+    const website = document.querySelector("#founder-homepage");
+    const href = safeLink(homepage);
+    website.hidden = !href;
+    if (href) website.href = href;
+    if (profile) {
+      const english = document.querySelector("#founder-english");
+      english.textContent = profile.englishName;
+      english.hidden = profile.englishName === name;
+      document.querySelector("#founder-title").textContent = profile.title;
+      document.querySelector("#founder-affiliation").textContent = profile.affiliation;
+    }
+  }
   document.querySelector("#year").textContent = new Date().getFullYear();
   const acknowledgementStrip = document.querySelector("#acknowledgements");
   if (acknowledgementStrip && content.acknowledgements?.length) {
@@ -280,116 +317,179 @@
     }
   });
 
-  // Sections arrive gently as they enter the viewport. Content stays visible
-  // without JavaScript or when the visitor requests reduced motion.
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (!document.body.classList.contains("episode-detail-page") && !reduceMotion.matches && "IntersectionObserver" in window) {
-    const revealItems = [...document.querySelectorAll(".section-heading, .seminar-card, .about-intro, .principle, .founder-card, .committee-member, .join-section, .faq-section, .acknowledgements-heading, .episode-section-label, .episode-topic, .episode-person, .discussion-steps article, .episode-participate")];
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-revealed");
-        revealObserver.unobserve(entry.target);
-      });
-    }, { threshold: .08, rootMargin: "0px 0px -24px 0px" });
-    revealItems.forEach((element) => {
-      element.setAttribute("data-reveal", "");
-      revealObserver.observe(element);
+  // Draw the tube around a trefoil knot and shade its wireframe by depth.
+  const canvas = document.querySelector("#science-canvas");
+  const context = canvas?.getContext("2d");
+  if (!context) return;
+
+  const toggle = document.querySelector("[data-figure-toggle]");
+  const reset = document.querySelector("[data-figure-reset]");
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const turn = Math.PI * 2;
+  const ringCount = 150;
+  const ringSize = 20;
+  const center = (t) => {
+    const radius = 2 + .76 * Math.cos(3 * t);
+    return [radius * Math.cos(2 * t), radius * Math.sin(2 * t), 1.02 * Math.sin(3 * t)];
+  };
+  const normalize = (vector) => {
+    const length = Math.hypot(...vector);
+    return vector.map((value) => value / length);
+  };
+  const cross = ([ax, ay, az], [bx, by, bz]) => [ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx];
+  const rings = Array.from({ length: ringCount }, (_, index) => {
+    const t = index * turn / ringCount;
+    const origin = center(t);
+    const tangent = normalize(center(t + .001).map((value, axis) => value - origin[axis]));
+    const normal = normalize(cross(tangent, [0, 0, 1]));
+    const binormal = cross(tangent, normal);
+    return Array.from({ length: ringSize }, (_, point) => {
+      const u = point * turn / ringSize;
+      return origin.map((value, axis) => value + .52 * (Math.cos(u) * normal[axis] + Math.sin(u) * binormal[axis]));
     });
-    reduceMotion.addEventListener("change", (event) => {
-      if (event.matches) {
-        revealObserver.disconnect();
-        revealItems.forEach((element) => element.classList.add("is-revealed"));
+  });
+  const shades = ["#82978647", "#6d8b7661", "#547d667d", "#416e55a6", "#315c46c4", "#214c37e0"];
+  const initialAngle = .72;
+  const initialTilt = .72;
+  let width = 0;
+  let height = 0;
+  let angle = initialAngle;
+  let tilt = initialTilt;
+  let visible = false;
+  let playing = false;
+  let frame = 0;
+  let lastDraw = 0;
+  let drag;
+
+  function drawKnot() {
+    const scale = Math.min(width / 7.7, height / 6.65);
+    const sinTilt = Math.sin(tilt);
+    const cosTilt = Math.cos(tilt);
+    const sinAngle = Math.sin(angle);
+    const cosAngle = Math.cos(angle);
+    const projected = rings.map((ring) => ring.map(([x, y, z]) => {
+      const rotatedX = x * cosAngle - y * sinAngle;
+      const rotatedY = x * sinAngle + y * cosAngle;
+      const depth = rotatedY * sinTilt + z * cosTilt;
+      const perspective = 10 / (10 - depth);
+      return [
+        width / 2 + rotatedX * scale * perspective,
+        height / 2 + (rotatedY * cosTilt - z * sinTilt) * scale * perspective,
+        depth
+      ];
+    }));
+    const paths = shades.map(() => new Path2D());
+    function addSegment(from, to) {
+      const depth = Math.floor((from[2] + to[2] + 5) * .6);
+      const path = paths[Math.max(0, Math.min(depth, paths.length - 1))];
+      path.moveTo(from[0], from[1]);
+      path.lineTo(to[0], to[1]);
+    }
+
+    for (let ring = 0; ring < ringCount; ring++) {
+      for (let point = 0; point < ringSize; point++) {
+        const current = projected[ring][point];
+        addSegment(current, projected[(ring + 1) % ringCount][point]);
+        if (ring % 3 === 0) addSegment(current, projected[ring][(point + 1) % ringSize]);
       }
-    });
-    window.addEventListener("beforeprint", () => {
-      revealObserver.disconnect();
-      revealItems.forEach((element) => element.classList.add("is-revealed"));
+    }
+
+    context.clearRect(0, 0, width, height);
+    shades.forEach((shade, index) => {
+      context.strokeStyle = shade;
+      context.lineWidth = index < 3 ? .65 : .8;
+      context.stroke(paths[index]);
     });
   }
 
-  // 本地绘制的数学结面，不依赖图片服务或第三方追踪。离屏与减少动态效果时停止动画。
-  const canvas = document.querySelector("#science-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  const art = canvas.closest(".hero-art");
-  const pointer = { x: 0, y: 0, frame: 0 };
-  function resetPointer() {
-    if (pointer.frame) cancelAnimationFrame(pointer.frame);
-    pointer.frame = 0;
-    art.style.setProperty("--art-shift-x", "0px");
-    art.style.setProperty("--art-shift-y", "0px");
+  function resizeKnot() {
+    const rect = canvas.getBoundingClientRect();
+    width = rect.width;
+    height = rect.height;
+    const density = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * density);
+    canvas.height = Math.round(height * density);
+    context.setTransform(density, 0, 0, density, 0, 0);
+    drawKnot();
   }
-  art.addEventListener("pointermove", (event) => {
-    if (reduceMotion.matches || event.pointerType === "touch") return;
-    const rect = art.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    pointer.x = ((event.clientX - rect.left) / rect.width - .5) * 14;
-    pointer.y = ((event.clientY - rect.top) / rect.height - .5) * 10;
-    if (!pointer.frame) pointer.frame = requestAnimationFrame(() => {
-      art.style.setProperty("--art-shift-x", `${pointer.x.toFixed(2)}px`);
-      art.style.setProperty("--art-shift-y", `${pointer.y.toFixed(2)}px`);
-      pointer.frame = 0;
-    });
-  });
-  art.addEventListener("pointerleave", resetPointer);
-  let width = 1, height = 1, visible = true, frame = 0, lastDraw = 0, angle = 0.35;
-  const points = [];
-  const tau = Math.PI * 2;
-  const center = (t) => [(2 + .67 * Math.cos(3 * t)) * Math.cos(2 * t), (2 + .67 * Math.cos(3 * t)) * Math.sin(2 * t), .98 * Math.sin(3 * t)];
-  const normalize = (v) => { const length = Math.hypot(...v) || 1; return v.map((x) => x / length); };
-  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-  for (let i = 0; i < 208; i++) {
-    const t = i / 208 * tau;
-    const c = center(t), d = center(t + .001);
-    const tangent = normalize(d.map((value, index) => value - c[index]));
-    const normal = normalize(cross(tangent, [0, 0, 1]));
-    const binormal = normalize(cross(tangent, normal));
-    for (let j = 0; j < 28; j++) {
-      const u = j / 28 * tau;
-      points.push(c.map((value, index) => value + .52 * (Math.cos(u) * normal[index] + Math.sin(u) * binormal[index])));
+
+  function rotateKnot(time) {
+    if (time - lastDraw >= 1000 / 30) {
+      angle = (angle + .005) % turn;
+      drawKnot();
+      lastDraw = time;
     }
+    frame = requestAnimationFrame(rotateKnot);
   }
-  function draw() {
-    ctx.clearRect(0, 0, width, height);
-    const scale = Math.min(width / 7.7, height / 7.7);
-    const ca = Math.cos(angle), sa = Math.sin(angle), tilt = 1.05;
-    const projected = points.map(([x, y, z]) => {
-      const rx = x * ca - y * sa, ry = x * sa + y * ca;
-      const fy = ry * Math.cos(tilt) - z * Math.sin(tilt);
-      const fz = ry * Math.sin(tilt) + z * Math.cos(tilt);
-      const perspective = 11 / (11 - fz);
-      return [width * .5 + rx * scale * perspective, height * .48 + fy * scale * perspective, fz, perspective];
-    }).sort((a, b) => a[2] - b[2]);
-    for (const [x, y, z, perspective] of projected) {
-      const depth = Math.max(0, Math.min(1, (z + 3.3) / 6.6));
-      ctx.fillStyle = `rgba(${Math.round(103 - depth * 70)},${Math.round(137 - depth * 56)},${Math.round(78 - depth * 45)},${.25 + depth * .67})`;
-      ctx.beginPath(); ctx.arc(x, y, Math.max(.45, scale / 65 * perspective * (.72 + depth * .4)), 0, tau); ctx.fill();
-    }
-  }
-  function resize() {
-    const rect = canvas.getBoundingClientRect(); width = rect.width; height = rect.height;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw();
-  }
-  function animate(time) {
-    if (!visible || document.hidden || reduceMotion.matches) { frame = 0; return; }
-    if (time - lastDraw >= 40) { angle += .0027; draw(); lastDraw = time; }
-    frame = requestAnimationFrame(animate);
-  }
-  function updateAnimation() {
+
+  function syncRotation() {
+    const label = playing ? "hero.pause" : "hero.play";
+    toggle.querySelector("span").textContent = t(label);
+    toggle.setAttribute("aria-label", t(`${label}.aria`));
+    toggle.querySelector("use").setAttribute("href", playing ? "#i-pause" : "#i-play");
     if (frame) cancelAnimationFrame(frame);
-    frame = 0;
-    art.classList.toggle("is-on-screen", visible && !document.hidden && !reduceMotion.matches);
-    if (reduceMotion.matches) resetPointer();
-    if (visible && !document.hidden && !reduceMotion.matches) frame = requestAnimationFrame(animate);
-    else draw();
+    frame = playing && visible && !document.hidden ? requestAnimationFrame(rotateKnot) : 0;
   }
-  new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; updateAnimation(); }, { threshold: .05 }).observe(canvas);
-  document.addEventListener("visibilitychange", updateAnimation);
-  reduceMotion.addEventListener("change", updateAnimation);
-  resize();
+
+  function moveView(horizontal, vertical) {
+    if (playing) {
+      playing = false;
+      syncRotation();
+    }
+    angle = (angle + horizontal) % turn;
+    tilt = Math.max(-1.2, Math.min(1.2, tilt + vertical));
+    drawKnot();
+  }
+
+  toggle.hidden = false;
+  reset.hidden = false;
+  document.querySelector("[data-figure-hint]").hidden = false;
+  canvas.classList.add("is-interactive");
+  canvas.tabIndex = 0;
+  canvas.setAttribute("aria-description", t("hero.figure.keyboard"));
+  toggle.addEventListener("click", () => { playing = !playing; syncRotation(); });
+  reset.addEventListener("click", () => {
+    angle = initialAngle;
+    tilt = initialTilt;
+    moveView(0, 0);
+  });
+  canvas.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener("pointermove", (event) => {
+    if (drag?.id !== event.pointerId) return;
+    const horizontal = event.clientX - drag.x;
+    const vertical = event.clientY - drag.y;
+    if (!horizontal && !vertical) return;
+    canvas.classList.add("is-dragging");
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    moveView(horizontal * .009, vertical * .009);
+  });
+  canvas.addEventListener("lostpointercapture", () => {
+    drag = undefined;
+    canvas.classList.remove("is-dragging");
+  });
+  canvas.addEventListener("keydown", (event) => {
+    const directions = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, -.12], ArrowDown: [0, .12] };
+    if (!Object.hasOwn(directions, event.key)) return;
+    event.preventDefault();
+    moveView(...directions[event.key]);
+  });
+  motion.addEventListener("change", (event) => {
+    if (event.matches) {
+      playing = false;
+      syncRotation();
+    }
+  });
+  document.addEventListener("visibilitychange", syncRotation);
+  new ResizeObserver(resizeKnot).observe(canvas);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncRotation();
+  }).observe(canvas);
+  resizeKnot();
+  syncRotation();
 })();
