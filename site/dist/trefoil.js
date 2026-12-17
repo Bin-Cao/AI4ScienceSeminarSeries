@@ -30,7 +30,9 @@
   }
 
   function mesh() {
-    const slices = 360, sides = 80, filaments = 66;
+    // Keep the thread detail in the shader, and scale the underlying mesh to the display.
+    const compact = canvas.clientWidth < 480;
+    const slices = compact ? 216 : 288, sides = compact ? 48 : 64, filaments = 66;
     const ring = sides + 1;
     const surface = slices * sides * 6;
     // A shared vertex layout keeps both passes in one pair of buffers.
@@ -58,20 +60,34 @@
     }
     // Take centered differences on the sampled surface instead of rebuilding
     // four neighboring points for every normal. The seam shares its normals.
-    function difference(a, b) {
-      return [0, 1, 2].map((axis) => vertices[9*a+axis] - vertices[9*b+axis]);
+    // Write the normalized cross product directly into the shared buffer.
+    // Allocating several temporary vectors per vertex stalled the first frame.
+    function normal(out, right, left, next, prev) {
+      const ax = vertices[right] - vertices[left];
+      const ay = vertices[right+1] - vertices[left+1];
+      const az = vertices[right+2] - vertices[left+2];
+      const bx = vertices[next] - vertices[prev];
+      const by = vertices[next+1] - vertices[prev+1];
+      const bz = vertices[next+2] - vertices[prev+2];
+      const x = ay*bz - az*by, y = az*bx - ax*bz, z = ax*by - ay*bx;
+      const scale = 1 / Math.sqrt(x*x + y*y + z*z);
+      vertices[out] = x * scale;
+      vertices[out+1] = y * scale;
+      vertices[out+2] = z * scale;
     }
     for (let i = 0; i <= slices; i++) {
       const prev = ((i + slices - 1) % slices) * ring;
       const next = ((i + 1) % slices) * ring;
       for (let j = 0; j <= sides; j++) {
         const k = i*ring + j;
-        const tangent = difference(next+j, prev+j);
-        const across = difference(i*ring + (j+1)%sides, i*ring + (j+sides-1)%sides);
-        vertices.set(unit(cross(across, tangent)), k*9+3);
+        normal(k*9+3, (i*ring + (j+1)%sides)*9, (i*ring + (j+sides-1)%sides)*9, (next+j)*9, (prev+j)*9);
         if (i < slices && j < sides) {
-          indices.set([k, k+1, k+ring, k+1, k+ring+1, k+ring], index);
-          index += 6;
+          indices[index++] = k;
+          indices[index++] = k+1;
+          indices[index++] = k+ring;
+          indices[index++] = k+1;
+          indices[index++] = k+ring+1;
+          indices[index++] = k+ring;
         }
       }
     }
@@ -168,14 +184,14 @@
       const shader = gl.createShader(type);
       gl.shaderSource(shader, source);
       gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
       gl.attachShader(program, shader);
       gl.deleteShader(shader);
     }
     gl.linkProgram(program);
+    // Build geometry while the driver compiles and links both shaders.
+    const { vertices, indices, surface } = mesh();
     if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
-    const { vertices, indices, surface } = mesh();
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
@@ -233,7 +249,7 @@
   }
   function resize(force = false) {
     if (!draw) return;
-    const width = Math.min(1500, Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2)));
+    const width = Math.min(1200, Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2)));
     const height = Math.round(width * .8);
     if (width && (force || canvas.width !== width || canvas.height !== height)) {
       canvas.width = width;
@@ -260,6 +276,8 @@
     }
   }
   function showControls(show) {
+    // Without WebGL, replace the tiny startup preview with the responsive still.
+    if (!show) stage.querySelector("picture source")?.remove();
     toggle.hidden = reset.hidden = !show;
     canvas.classList.toggle("is-interactive", show);
     canvas.tabIndex = show ? 0 : -1;

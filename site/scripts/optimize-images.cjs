@@ -6,6 +6,7 @@ const path = require('node:path');
 const os = require('node:os');
 const crypto = require('node:crypto');
 const { createRequire } = require('node:module');
+const { publishedFiles } = require('./prepare-pages.cjs');
 let sharp;
 try { sharp = require('sharp'); } catch {
   const runtime = path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/package.json');
@@ -16,13 +17,13 @@ const option = (name, fallback) => args.includes(name) ? path.resolve(args[args.
 const root = option('--site-root', path.resolve(__dirname, '..'));
 const outRoot = option('--output-root', root);
 const assets = path.join(root, 'dist/assets');
-const posterDisplay = { width: 900, quality: 88 };
-const posterThumbnail = { width: 560, quality: 88 };
-const knotDisplay = { width: 1480, quality: 88 };
-const knotSmall = { width: 820, quality: 88 };
-const portrait = { width: 576, height: 540, quality: 90 };
-const recap = { width: 1600, quality: 90 };
-const institution = { width: 612, height: 210 };
+const posterDisplay = { width: 900, quality: 78 };
+const posterThumbnail = { width: 560, quality: 76 };
+const knotDisplay = { width: 1080, quality: 76, alphaQuality: 70 };
+const knotSmall = { width: 720, quality: 76, alphaQuality: 70 };
+const portrait = { width: 576, height: 540, quality: 80 };
+const recap = { width: 1440, quality: 80 };
+const institution = { width: 448, height: 160 };
 const squareLogos = new Set(['institutions/tsinghua.svg', 'institutions/ustc.svg']);
 const hash = data => crypto.createHash('sha256').update(data).digest('hex');
 function files(dir) {
@@ -46,11 +47,11 @@ function compactSvg(text) {
 async function decoded(buffer, vector = false) {
   return sharp(buffer, vector ? { density: 288 } : {}).ensureAlpha().raw().toBuffer();
 }
-async function webp(original, relative, { width, height, quality, vector = false } = {}) {
+async function webp(original, relative, { width, height, quality, alphaQuality, vector = false } = {}) {
   const image = sharp(original, vector ? { density: 288 } : {}).rotate();
   if (width || height) image.resize({ width, height, fit: 'inside', withoutEnlargement: true });
   if (quality) {
-    const { data, info } = await image.webp({ quality, effort: 6, smartSubsample: true }).toBuffer({ resolveWithObject: true });
+    const { data, info } = await image.webp({ quality, alphaQuality, effort: 6, smartSubsample: true }).toBuffer({ resolveWithObject: true });
     return { data, width: info.width, height: info.height, mode: `WebP quality ${quality}` };
   }
 
@@ -75,9 +76,9 @@ async function optimize(original, relative, { width, height }) {
     const data = Buffer.from(compactSvg(original.toString('utf8')));
     const [before, after] = await Promise.all([decoded(original, true), decoded(data, true)]);
     if (!before.equals(after)) throw new Error(`SVG raster comparison failed: ${relative}`);
-    // Large vector logos benefit from a lossless rendition at 3× their display size.
+    // Rasterize large logos at twice their display size, keeping alpha lossless.
     if (logo && Math.min(original.length, data.length) > 50 * 1024) {
-      const dimensions = squareLogos.has(relative) ? { width: 210, height: 210 } : institution;
+      const dimensions = squareLogos.has(relative) ? { width: 160, height: 160 } : institution;
       const raster = await webp(original, relative, { ...dimensions, vector: true });
       if (raster.data.length < data.length * 0.98) return raster;
     }
@@ -98,14 +99,19 @@ function writeAsset(target, data) {
 }
 async function main() {
   const entries = [];
+  // Do not regenerate old portraits and retired posters just because their
+  // originals are still present. --all also prepares new, unlinked artwork.
+  const published = args.includes('--all') ? null : publishedFiles(path.join(root, 'dist'));
+  const stems = new Set(Array.from(published || [], file => file.replace(/^assets\/(?:optimized\/)?/, '').replace(/\.[^.]+$/, '')));
   for (const source of files(assets).filter(p => /\.(png|jpe?g|svg)$/i.test(p)).sort()) {
     const relative = path.relative(assets, source).split(path.sep).join('/');
+    const stem = relative.slice(0, -path.extname(relative).length);
+    if (published && !stems.has(stem) && !stems.has(stem + '-thumb')) continue;
     const original = fs.readFileSync(source);
     const meta = await sharp(original).metadata();
     const candidate = await optimize(original, relative, meta);
     const useful = candidate.data.length < original.length * 0.98;
     const optimized = useful ? candidate : { data: original, width: meta.width, height: meta.height, mode: 'original already compact' };
-    const stem = relative.slice(0, -path.extname(relative).length);
     const extension = candidate.mode === 'pixel-verified SVG minification' ? '.svg' : '.webp';
     const target = useful ? 'assets/optimized/' + stem + extension : 'assets/' + relative;
     if (useful) writeAsset(target, optimized.data);
@@ -122,7 +128,8 @@ async function main() {
       sourceSha256: hash(original),
       optimizedSha256: hash(optimized.data)
     };
-    const small = relative === 'trefoil.png' ? knotSmall : relative.startsWith('posters/') ? posterThumbnail : null;
+    const poster = relative.startsWith('posters/');
+    const small = relative === 'trefoil.png' ? knotSmall : poster ? posterThumbnail : null;
     if (small && optimized.width > small.width) {
       const thumb = await webp(original, relative, small);
       if (thumb.data.length < optimized.data.length * 0.98) {
@@ -138,12 +145,26 @@ async function main() {
         };
       }
     }
+    // Each encoding starts with the original pixels, including both AVIF sizes.
+    async function avif(suffix, width, quality) {
+      const target = 'assets/optimized/' + stem + suffix + '.avif';
+      const { data, info } = await sharp(original).rotate().resize({ width, withoutEnlargement: true })
+        .avif({ quality, effort: 5, chromaSubsampling: '4:4:4' }).toBuffer({ resolveWithObject: true });
+      writeAsset(target, data);
+      return { target, width: info.width, height: info.height, optimizedBytes: data.length,
+        mode: `AVIF quality ${quality}`, optimizedSha256: hash(data) };
+    }
+    if (poster) {
+      entry.avif = await avif('', posterDisplay.width, 50);
+      if (entry.thumbnail) entry.thumbnail.avif = await avif('-thumb', posterThumbnail.width, 50);
+    }
+    if (relative === 'trefoil.png') entry.preview = await avif('-preview', 440, 42);
     entries.push(entry);
     const thumbnail = entry.thumbnail ? ` (thumbnail: ${entry.thumbnail.optimizedBytes})` : '';
     console.log(`${relative}: ${original.length} -> ${entry.optimizedBytes}${thumbnail}`);
   }
   const report = {
-    policy: 'Preserve originals and aspect ratios. Generate display-sized WebP for photos, posters, the trefoil and recaps, with smaller versions of posters and the trefoil. Use lossless encoding for logos and QR. Keep originals when encoding saves less than 2%.',
+    policy: 'Rebuild referenced images from originals without upscaling. Use responsive AVIF and WebP posters, a small AVIF animation preview, WebP photos, stills and recaps, lossless logos and QR. Keep originals when WebP saves less than 2%.',
     entries
   };
   fs.mkdirSync(outRoot, { recursive: true });

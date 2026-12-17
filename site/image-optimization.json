@@ -1,5 +1,5 @@
 {
-  "policy": "Preserve originals and aspect ratios. Generate display-sized WebP for photos, posters, the trefoil and recaps, with smaller versions of posters and the trefoil. Use lossless encoding for logos and QR. Keep originals when encoding saves less than 2%.",
+  "policy": "Rebuild referenced images from originals without upscaling. Use responsive AVIF and WebP posters, a small AVIF animation preview, WebP photos, stills and recaps, lossless logos and QR. Keep originals when WebP saves less than 2%.",
   "entries": [
     {
       "source": "assets/committee/bin-cao.jpg",
@@ -9,10 +9,10 @@
       "outputWidth": 360,
       "outputHeight": 540,
       "originalBytes": 63768,
-      "optimizedBytes": 11596,
-      "mode": "WebP quality 90",
+      "optimizedBytes": 6810,
+      "mode": "WebP quality 80",
       "sourceSha256": "66118e66280b5dbaa1eae46566d3f0e5aa5140e5ef544882af634859c255b7d7",
-      "optimizedSha256": "c1f2cb5a3592c3508eace0da5d233f8b6c56e1da7e9b199735a98e53d95a24b8"
+      "optimizedSha256": "7d9ca963ace267b9bcd3c58ffb26caf599562d908ec956a14426db8dc9248b71"
     },
     {
       "source": "assets/committee/jie-xiong.png",
@@ -22,10 +22,10 @@
       "outputWidth": 373,
       "outputHeight": 540,
       "originalBytes": 727870,
-      "optimizedBytes": 27764,
-      "mode": "WebP quality 90",
+      "optimizedBytes": 15378,
+      "mode": "WebP quality 80",
       "sourceSha256": "ea76530eee3230f467d96ee21a257431df951dcf5af807493348b89b6a1a230f",
-      "optimizedSha256": "45df6b9fb7ed9cd4651991f8525fdc2bf36fe61f3bf82ef5460116103837cc01"
+      "optimizedSha256": "7bda62a5ac8f666ab6d65ee9524df4521318b8f3703a5314ae03c8251107d15d"
     },
     {
       "source": "assets/committee/mengwei-he-courtyard.png",
@@ -35,36 +35,10 @@
       "outputWidth": 360,
       "outputHeight": 540,
       "originalBytes": 1905961,
-      "optimizedBytes": 22366,
-      "mode": "WebP quality 90",
+      "optimizedBytes": 12578,
+      "mode": "WebP quality 80",
       "sourceSha256": "936ef9d590d6476a09b51a7eee02ba8985a2391324c7a6f99e1cc244a72d12c0",
-      "optimizedSha256": "78ba286de7eea015da98c48431588e031b24a234d0310307e58d3db250dc6181"
-    },
-    {
-      "source": "assets/committee/mengwei-he-scholar.png",
-      "target": "assets/optimized/committee/mengwei-he-scholar.webp",
-      "width": 1024,
-      "height": 1536,
-      "outputWidth": 360,
-      "outputHeight": 540,
-      "originalBytes": 1913879,
-      "optimizedBytes": 19774,
-      "mode": "WebP quality 90",
-      "sourceSha256": "70f04d2a43d8541b774726df2360c1368ae2d03c21a8dfe92ca06d05ef6396d8",
-      "optimizedSha256": "03d2ccfc87365a6605d30706f3791e4b95bd94617d68ff71f2a846f5d7db22b8"
-    },
-    {
-      "source": "assets/committee/mengwei-he-white.png",
-      "target": "assets/optimized/committee/mengwei-he-white.webp",
-      "width": 1024,
-      "height": 1536,
-      "outputWidth": 360,
-      "outputHeight": 540,
-      "originalBytes": 1707434,
-      "optimizedBytes": 13186,
-      "mode": "WebP quality 90",
-      "sourceSha256": "92808fbbbc15f0cd84a3088b1bf626fb1bb91860227bdc995a8217b5c68f941d",
-      "optimizedSha256": "bd44f9b806a6893918e75e40b7fb2da37d389b873e48d65fadaddabcc84dc9a9"
+      "optimizedSha256": "f4d26cdeba56c0978fa7c41382e23518f6ae40ba3ed68f04655f6a2495c4b3ed"
     },
     {
       "source": "assets/committee/pengkun-wang-scholar.png",
@@ -74,23 +48,10 @@
       "outputWidth": 360,
       "outputHeight": 540,
       "originalBytes": 2215678,
-      "optimizedBytes": 24240,
-      "mode": "WebP quality 90",
+      "optimizedBytes": 12790,
+      "mode": "WebP quality 80",
       "sourceSha256": "4a0677a0994519752885fcdcc252b6fb373282cc4a505608382f96d507ae44e3",
-      "optimizedSha256": "8384f56d8f6fae99c51abe1059afc53335006e83b2a5ce72797aaee72b14af4e"
-    },
-    {
-      "source": "assets/committee/pengkun-wang-white.png",
-      "target": "assets/optimized/committee/pengkun-wang-white.webp",
-      "width": 1024,
-      "height": 1536,
-      "outputWidth": 360,
-      "outputHeight": 540,
-      "originalBytes": 2104443,
-      "optimizedBytes": 17642,
-      "mode": "WebP quality 90",
-      "sourceSha256": "5008bfcd237c757b2fceb8fa906ba9461172ca35d8c54afcbeca1569fa6339af",
-      "optimizedSha256": "d940132071e7cd072e9a73e5f3c1af125ca2c23d12c321f03ac87c071fe743a7"
+      "optimizedSha256": "67e556dcf7c6f216608b50e64b23722579ac4d1a553271d7a6f7243209ba06df"
     },
     {
       "source": "assets/committee/rui-jiao.jpeg",
@@ -100,10 +61,10 @@
       "outputWidth": 388,
       "outputHeight": 517,
       "originalBytes": 88216,
-      "optimizedBytes": 42578,
-      "mode": "WebP quality 90",
+      "optimizedBytes": 26512,
+      "mode": "WebP quality 80",
       "sourceSha256": "0ebbb16a838608c7092b11a68de94e6a15a7cb8a1046622314d02b6edc00b60c",
-      "optimizedSha256": "e8006b313a056b51de08d42a21a3f9d12755294ad8d8f5f50d115e67b7b78d31"
+      "optimizedSha256": "ca003fbfab18f09ab0cde2a02bd8884cfed171943b62d34baefbd41b896de179"
     },
     {
       "source": "assets/committee/ruiming-zhu-seminar-room.png",
@@ -113,10 +74,10 @@
       "outputWidth": 360,
       "outputHeight": 540,
       "originalBytes": 1557306,
-      "optimizedBytes": 14790,
-      "mode": "WebP quality 90",
+      "optimizedBytes": 8516,
+      "mode": "WebP quality 80",
       "sourceSha256": "4e15e34020c38ac9b3fdeec4a06acb6fcac773556d552ed636c7c3aea40233f2",
-      "optimizedSha256": "c987c1aa90c7e8f3d857f0dada7fc1f52dbe10e7ed86b176ef0726505f032003"
+      "optimizedSha256": "56f765fa6293ccc13217aa1b84d674399faab2a564a9596d629412982905fbc0"
     },
     {
       "source": "assets/committee/tong-xie.jpg",
@@ -126,10 +87,10 @@
       "outputWidth": 438,
       "outputHeight": 540,
       "originalBytes": 77539,
-      "optimizedBytes": 19462,
-      "mode": "WebP quality 90",
+      "optimizedBytes": 10680,
+      "mode": "WebP quality 80",
       "sourceSha256": "eeca2fdaef89b6cc356df5cd3ba35412321baabd4c9bf1cd55b195b8a639441c",
-      "optimizedSha256": "fd72800d9ec218608ac35675f2cae595d60c21734ef3d842def5a411109c9201"
+      "optimizedSha256": "0824ce43ac7fecbbcb99b5e364d33f6d8dc22d804d353ca106dd03c59ae117aa"
     },
     {
       "source": "assets/committee/yang-liu-lakeside.png",
@@ -139,10 +100,10 @@
       "outputWidth": 360,
       "outputHeight": 540,
       "originalBytes": 1840536,
-      "optimizedBytes": 17692,
-      "mode": "WebP quality 90",
+      "optimizedBytes": 10622,
+      "mode": "WebP quality 80",
       "sourceSha256": "5cd25e3ad4506fc77ad5bd7095bca486195dc1afee953cd928356bce201adee1",
-      "optimizedSha256": "3b0e9e0e40fda2d9494424926c7c946cc15e4b75c99c2551862e531d9ee44f70"
+      "optimizedSha256": "067918fc0c318f62f670253673aa779c9a9458b09c18629096ce7d905c1a8e07"
     },
     {
       "source": "assets/committee/yizheng-wang.jpeg",
@@ -152,10 +113,10 @@
       "outputWidth": 576,
       "outputHeight": 432,
       "originalBytes": 301805,
-      "optimizedBytes": 51118,
-      "mode": "WebP quality 90",
+      "optimizedBytes": 29456,
+      "mode": "WebP quality 80",
       "sourceSha256": "a62a6ec851a17a797945d379d51f12b20853135a40b5292585f7380faef04dde",
-      "optimizedSha256": "e7b77ff73de4b01dcdd283c3809d16b8837ae7e744d84c25c2267347ae8fea54"
+      "optimizedSha256": "bfb22cb487fde6c1ef013b3bfa6ca92d1c3c922f73f3954d9e0438bb3976745e"
     },
     {
       "source": "assets/committee/yuquan-li-research-office.png",
@@ -165,10 +126,10 @@
       "outputWidth": 360,
       "outputHeight": 540,
       "originalBytes": 2305111,
-      "optimizedBytes": 26224,
-      "mode": "WebP quality 90",
+      "optimizedBytes": 12946,
+      "mode": "WebP quality 80",
       "sourceSha256": "dc0b77d7845dab2c815091c9267b91da1fee2526d1b5311fc3b0bc2650a9e1e7",
-      "optimizedSha256": "f52f145a4e9e554d322e866c59af70ffb2005462935c5ee7591e0b63d33ade01"
+      "optimizedSha256": "de35ed12a958facd0900b26f7d2048ddd62297297aa4a3cd0fd8a747a3186687"
     },
     {
       "source": "assets/favicon.svg",
@@ -188,13 +149,13 @@
       "target": "assets/optimized/institutions/cuhk.webp",
       "width": 560,
       "height": 100,
-      "outputWidth": 612,
-      "outputHeight": 109,
+      "outputWidth": 448,
+      "outputHeight": 80,
       "originalBytes": 71822,
-      "optimizedBytes": 16894,
+      "optimizedBytes": 12150,
       "mode": "lossless WebP",
       "sourceSha256": "bc7a6288a139c4d645840e7e33fc39bd21b7b4d173241ba4fe7142cb2e5338fe",
-      "optimizedSha256": "8c3f8bf065f5d1f2cbf7bb27d035d2071426383c83b80463594687e7cfd33452"
+      "optimizedSha256": "477c28c63cd5a468664dce2d494cd7368ff7862c172ac05dbc59352afb7c7d58"
     },
     {
       "source": "assets/institutions/hkust-classic.png",
@@ -210,30 +171,17 @@
       "optimizedSha256": "2c32335d2a498f76cdbe89eebc24ef04353d768f41726da2862b5e3707e57e0a"
     },
     {
-      "source": "assets/institutions/hkust.svg",
-      "target": "assets/institutions/hkust.svg",
-      "width": 187,
-      "height": 60,
-      "outputWidth": 187,
-      "outputHeight": 60,
-      "originalBytes": 5902,
-      "optimizedBytes": 5902,
-      "mode": "original already compact",
-      "sourceSha256": "7653f73b7a5b51c65c3f87f7a95ed9586a4ba2b516a61063b70ec5d4649a31c6",
-      "optimizedSha256": "7653f73b7a5b51c65c3f87f7a95ed9586a4ba2b516a61063b70ec5d4649a31c6"
-    },
-    {
       "source": "assets/institutions/ntu.png",
       "target": "assets/optimized/institutions/ntu.webp",
       "width": 3006,
       "height": 1079,
-      "outputWidth": 585,
-      "outputHeight": 210,
+      "outputWidth": 446,
+      "outputHeight": 160,
       "originalBytes": 357899,
-      "optimizedBytes": 69102,
+      "optimizedBytes": 50756,
       "mode": "lossless WebP",
       "sourceSha256": "45535780334a04c2384d82468ab49c2c8f6d5a77f717246dc42f0c6ff6451503",
-      "optimizedSha256": "0012300727a36ac14e9bbeb24ed5b4172d866cd18a0b8d73d0a761f40487a7e1"
+      "optimizedSha256": "90348e53009ce4789a38af0ae7b7a02ab698541e8959b8bc47ec891c35cafc30"
     },
     {
       "source": "assets/institutions/sydney.svg",
@@ -253,13 +201,13 @@
       "target": "assets/optimized/institutions/tsinghua.webp",
       "width": 284,
       "height": 284,
-      "outputWidth": 210,
-      "outputHeight": 210,
+      "outputWidth": 160,
+      "outputHeight": 160,
       "originalBytes": 426616,
-      "optimizedBytes": 17970,
+      "optimizedBytes": 12394,
       "mode": "lossless WebP",
       "sourceSha256": "7858ebf313764411c217dd8db7769180c5fd69e53aa374510a109eb4c0f22715",
-      "optimizedSha256": "9254cc093c7e4887c20c064c7943cf6992a6a4f0f0935812e29255741ad0520a"
+      "optimizedSha256": "686c2684653f2dba4d3420be3d862e3103f121b7764d3f2e8bdff8ed76ef958f"
     },
     {
       "source": "assets/institutions/ucl.svg",
@@ -292,34 +240,13 @@
       "target": "assets/optimized/institutions/ustc.webp",
       "width": 142,
       "height": 142,
-      "outputWidth": 210,
-      "outputHeight": 210,
+      "outputWidth": 160,
+      "outputHeight": 160,
       "originalBytes": 113004,
-      "optimizedBytes": 11382,
+      "optimizedBytes": 8878,
       "mode": "lossless WebP",
       "sourceSha256": "3df45d5a75f0f2135cc09299516557d7485ded2b813cf6f4d7e6ca2f22ceea8e",
-      "optimizedSha256": "9ebf92e1e011eac40ba4598778dc34e173fca7f34ffbd76252f1605da426d50e"
-    },
-    {
-      "source": "assets/posters/seminar-001-en.png",
-      "target": "assets/optimized/posters/seminar-001-en.webp",
-      "width": 1060,
-      "height": 1484,
-      "outputWidth": 900,
-      "outputHeight": 1260,
-      "originalBytes": 2831927,
-      "optimizedBytes": 249946,
-      "mode": "WebP quality 88",
-      "sourceSha256": "010e92789de091270997dd1aa14ae1262eac4b9887e8350168a375fe0582f782",
-      "optimizedSha256": "09e2e90abe07e7085079ef18d3f76fdf7f6dc97dff4935521c016395f9e69bdd",
-      "thumbnail": {
-        "target": "assets/optimized/posters/seminar-001-en-thumb.webp",
-        "width": 560,
-        "height": 784,
-        "optimizedBytes": 110230,
-        "mode": "WebP quality 88",
-        "optimizedSha256": "4f700f7fa1c9f3d42c42dd7132a5c3541fbdee219124e93ba26d712ceb4e1b5c"
-      }
+      "optimizedSha256": "95a79e20ccfe99bfb7090761968d00cb17364bb24ad342ddecf7c3c4657fe6a8"
     },
     {
       "source": "assets/posters/seminar-001-unpacked-en.png",
@@ -329,17 +256,33 @@
       "outputWidth": 900,
       "outputHeight": 1260,
       "originalBytes": 2548003,
-      "optimizedBytes": 220418,
-      "mode": "WebP quality 88",
+      "optimizedBytes": 144248,
+      "mode": "WebP quality 78",
       "sourceSha256": "88cbc56ac5d829a8dd3f677bdddc63030a69a4841c585aaa1af9f7cd6fc2f7f9",
-      "optimizedSha256": "ea96d35ed88e2d6197812f03bc00a7aec2d56f6c5cd590da25f37cdf4ea03166",
+      "optimizedSha256": "d3ccf53951b26c03aa4f073277483f687981572e9c9224e062011c26dd345714",
       "thumbnail": {
         "target": "assets/optimized/posters/seminar-001-unpacked-en-thumb.webp",
         "width": 560,
         "height": 784,
-        "optimizedBytes": 104874,
-        "mode": "WebP quality 88",
-        "optimizedSha256": "03d9f30827afe5059aebf35ea2d06c872a7a4ca15c5aef1d034baaf9aafb6152"
+        "optimizedBytes": 65502,
+        "mode": "WebP quality 76",
+        "optimizedSha256": "5f8a2046514855e4cb39d191299931decb42a1123eb025d393da14896b2d076c",
+        "avif": {
+          "target": "assets/optimized/posters/seminar-001-unpacked-en-thumb.avif",
+          "width": 560,
+          "height": 784,
+          "optimizedBytes": 41557,
+          "mode": "AVIF quality 50",
+          "optimizedSha256": "7c14a757b1ef66bb0ee54372575fd95ecf7c377e974bdcc49c290aaa184cb3b2"
+        }
+      },
+      "avif": {
+        "target": "assets/optimized/posters/seminar-001-unpacked-en.avif",
+        "width": 900,
+        "height": 1260,
+        "optimizedBytes": 85607,
+        "mode": "AVIF quality 50",
+        "optimizedSha256": "4fa67b640261c5b313f42cfe433806ef8f38824f6726a3e5869a3371678bd1e6"
       }
     },
     {
@@ -350,17 +293,33 @@
       "outputWidth": 900,
       "outputHeight": 1260,
       "originalBytes": 2399166,
-      "optimizedBytes": 216384,
-      "mode": "WebP quality 88",
+      "optimizedBytes": 145182,
+      "mode": "WebP quality 78",
       "sourceSha256": "c194f771b24cdbc68bfc0e9cbb529fb13a9c95b05622ca7443b9d3df087d1b1b",
-      "optimizedSha256": "fa2be98666ea477eff1cca4e5830e0dcbeadd8ffc2496ff8e9b87b7d8f0e06c7",
+      "optimizedSha256": "a2a61b5f790f3ab785f9c282bd00adb512b3a7ff29827b5c2db00b2efd73d3fa",
       "thumbnail": {
         "target": "assets/optimized/posters/seminar-002-en-thumb.webp",
         "width": 560,
         "height": 784,
-        "optimizedBytes": 104688,
-        "mode": "WebP quality 88",
-        "optimizedSha256": "906522ac1cfabcb345388e9a06ee6d598f075d1f72fc9e6975fe813bb9dcc586"
+        "optimizedBytes": 66306,
+        "mode": "WebP quality 76",
+        "optimizedSha256": "c298536439160d831b0e13083a93de6503228b18a8896cfb834cc4e2eccaef17",
+        "avif": {
+          "target": "assets/optimized/posters/seminar-002-en-thumb.avif",
+          "width": 560,
+          "height": 784,
+          "optimizedBytes": 42718,
+          "mode": "AVIF quality 50",
+          "optimizedSha256": "5c4e809b01da5b003193d2c3bad3b5529859c0f80fd1141b53da50b0f1f7f466"
+        }
+      },
+      "avif": {
+        "target": "assets/optimized/posters/seminar-002-en.avif",
+        "width": 900,
+        "height": 1260,
+        "optimizedBytes": 87139,
+        "mode": "AVIF quality 50",
+        "optimizedSha256": "791c49a42340e830e47869ecdc4ce547061db395bd4fb6b57f8d08eec6fc7db8"
       }
     },
     {
@@ -371,17 +330,33 @@
       "outputWidth": 900,
       "outputHeight": 1260,
       "originalBytes": 2531889,
-      "optimizedBytes": 211734,
-      "mode": "WebP quality 88",
+      "optimizedBytes": 135592,
+      "mode": "WebP quality 78",
       "sourceSha256": "212bad2ddfd869c287081ae392f601c545123ebb1f6309dba3e2dd74a59ac370",
-      "optimizedSha256": "3a5935931710dd9f2fedd3cd847de8ea37fcfecf923d09d3debc9d517e071eb2",
+      "optimizedSha256": "6608eb52d382b07f40ac6c23ada62cb6ce0499ef03a9a21aff2b662308ec2dfc",
       "thumbnail": {
         "target": "assets/optimized/posters/seminar-003-en-thumb.webp",
         "width": 560,
         "height": 784,
-        "optimizedBytes": 93370,
-        "mode": "WebP quality 88",
-        "optimizedSha256": "c7755a1f87f833109a1cb62f13e9d7d7f9e04a786eb5239472d58320ad667628"
+        "optimizedBytes": 57488,
+        "mode": "WebP quality 76",
+        "optimizedSha256": "b1eb78006495a3140a497773d2213865c94a59f8e0cb40657c13754f4dc3413a",
+        "avif": {
+          "target": "assets/optimized/posters/seminar-003-en-thumb.avif",
+          "width": 560,
+          "height": 784,
+          "optimizedBytes": 35917,
+          "mode": "AVIF quality 50",
+          "optimizedSha256": "42ce3a64891b4203dfdf95b126b3fd40288c7a57f7cb45dfc78486fe751ba402"
+        }
+      },
+      "avif": {
+        "target": "assets/optimized/posters/seminar-003-en.avif",
+        "width": 900,
+        "height": 1260,
+        "optimizedBytes": 75554,
+        "mode": "AVIF quality 50",
+        "optimizedSha256": "61c7aa8b1e03cdcf45514a7adcec6bf0c85ac23bb80acbf70fdc767bda9b4178"
       }
     },
     {
@@ -389,13 +364,13 @@
       "target": "assets/optimized/recaps/seminar-001-audience.webp",
       "width": 1586,
       "height": 992,
-      "outputWidth": 1586,
-      "outputHeight": 992,
+      "outputWidth": 1440,
+      "outputHeight": 901,
       "originalBytes": 1450347,
-      "optimizedBytes": 173920,
-      "mode": "WebP quality 90",
+      "optimizedBytes": 104792,
+      "mode": "WebP quality 80",
       "sourceSha256": "685c2352a518bbcea175a1d9116fdd683a089f5ef81f6a780d1b4d86107ae3b6",
-      "optimizedSha256": "dad44181d485c1e69f826d9d03d6cd7d934a9a4e81e9638fcf808d9103d3a441"
+      "optimizedSha256": "8127357d818d460362dafc3fd9cd9276d9452c5c9ac6e482cef45c70b4fc2892"
     },
     {
       "source": "assets/scimindbin.jpg",
@@ -418,10 +393,10 @@
       "outputWidth": 277,
       "outputHeight": 156,
       "originalBytes": 8964,
-      "optimizedBytes": 8454,
-      "mode": "WebP quality 90",
+      "optimizedBytes": 5114,
+      "mode": "WebP quality 80",
       "sourceSha256": "c27726cb23fa13704211b0760752616db39fd27cc4957d65877a9e0b625bd236",
-      "optimizedSha256": "f84d9bbea025580c41d2c14e10df3b21171852ec644b46fd5dea6b983c0d36a4"
+      "optimizedSha256": "e035bf27691b98b690640feefe080529f66536e82777ceee751091d06a0416d8"
     },
     {
       "source": "assets/speakers/zhengyang-zhao.jpeg",
@@ -431,30 +406,38 @@
       "outputWidth": 360,
       "outputHeight": 540,
       "originalBytes": 896827,
-      "optimizedBytes": 21854,
-      "mode": "WebP quality 90",
+      "optimizedBytes": 13174,
+      "mode": "WebP quality 80",
       "sourceSha256": "2d3bc28c8924293770549e67a962b08e46e9f3220dd40bb4f1747ef73a037df7",
-      "optimizedSha256": "80f238da4f00f329582ccea1a0b01822ccb9f95b78236c72edd046c47a954db3"
+      "optimizedSha256": "3c57d6848cb259dc8a53f35d5adb5067794b56e7f4378cd305e59600897aa589"
     },
     {
       "source": "assets/trefoil.png",
       "target": "assets/optimized/trefoil.webp",
       "width": 1600,
       "height": 1280,
-      "outputWidth": 1480,
-      "outputHeight": 1184,
+      "outputWidth": 1080,
+      "outputHeight": 864,
       "originalBytes": 1874381,
-      "optimizedBytes": 349186,
-      "mode": "WebP quality 88",
+      "optimizedBytes": 116562,
+      "mode": "WebP quality 76",
       "sourceSha256": "ae2fbe90e561ab3076347f238c21268269e01f802666485a8c7515ec47a643dc",
-      "optimizedSha256": "1b4e60f14c8607aa0bdcae98c9f75508757bc3291ab62d69f7f2febe1b7b7901",
+      "optimizedSha256": "76912aa6f00427b39ac99a33e4124e90d2d83bcf7ff55f43a1f5148bf0e8b3cf",
       "thumbnail": {
         "target": "assets/optimized/trefoil-thumb.webp",
-        "width": 820,
-        "height": 656,
-        "optimizedBytes": 119044,
-        "mode": "WebP quality 88",
-        "optimizedSha256": "98605a8b5e67d02e29e19744970713a518e0fd87df3ee0ff323c3c03203d8f41"
+        "width": 720,
+        "height": 576,
+        "optimizedBytes": 51406,
+        "mode": "WebP quality 76",
+        "optimizedSha256": "4052d3c84e735debd51fd0b246c4643957de0d835c8e5fe383bfe73af4e20022"
+      },
+      "preview": {
+        "target": "assets/optimized/trefoil-preview.avif",
+        "width": 440,
+        "height": 352,
+        "optimizedBytes": 9931,
+        "mode": "AVIF quality 42",
+        "optimizedSha256": "c3808a741e6c7dc310844700debc726a6502bc323c4c9f590c11512c9bf841cf"
       }
     }
   ]

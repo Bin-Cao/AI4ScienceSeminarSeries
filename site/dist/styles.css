@@ -60,7 +60,7 @@ button { border: 0; background: none; color: inherit; font: inherit; }
 a, button, summary { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 button, a, summary { transition: color .24s, border-color .24s, background-color .24s, box-shadow .24s; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-svg, img { display: block; }
+svg, picture, img { display: block; }
 img { max-width: 100%; height: auto; }
 .svg-library { position: absolute; width: 0; height: 0; overflow: hidden; }
 .icon, .icon-button svg, .archive-arrow svg, .institution-pause svg, .person-icon {

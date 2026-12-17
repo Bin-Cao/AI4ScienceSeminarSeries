@@ -9,8 +9,11 @@ AI4Science_报告邀请与信息填写模板.docx
 AI4Science_报告邀请与信息填写.docx
 wechat/
 
-# Local poster references, sources, and exports are not uploaded.
+# Keep new poster and cover artwork, build files and Pages previews local.
 poster/
+/cover/
+/.cover-build-*/
+/site/.pages/
 
 # Local metadata and the preserved history of the former nested Site checkout.
 .DS_Store

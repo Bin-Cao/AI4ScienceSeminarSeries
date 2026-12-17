@@ -45,12 +45,14 @@ jobs:
           node --check site/dist/content.js
           node --check site/dist/episode.js
           node --check site/dist/app.js
+          node --check site/dist/trefoil.js
+          node site/scripts/prepare-pages.cjs "$RUNNER_TEMP/pages"
 
       - name: Upload website files
         id: upload
         uses: actions/upload-pages-artifact@v5
         with:
-          path: site/dist
+          path: ${{ runner.temp }}/pages
 
       - name: Publish the website
         id: deployment

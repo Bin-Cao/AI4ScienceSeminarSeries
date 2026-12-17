@@ -75,8 +75,18 @@
       const poster = feature.querySelector(".next-poster");
       poster.hidden = !next.poster;
       if (next.poster) {
-        poster.firstElementChild.src = safeAsset(next.poster);
-        poster.firstElementChild.alt = t("archive.poster", { id: next.id });
+        const image = poster.querySelector("img");
+        // Keep the parser's in-flight image when the static feature is current.
+        if (image.src !== safeAsset(next.poster)) {
+          const candidates = (large, small) => {
+            const main = safeAsset(large), thumb = safeAsset(small);
+            return main && thumb ? `${thumb}, ${main} 2x` : main || "";
+          };
+          poster.querySelector("source").srcset = candidates(next.posterAvif, next.posterThumbnailAvif);
+          image.srcset = candidates(next.poster, next.posterThumbnail);
+          image.src = safeAsset(next.poster);
+        }
+        image.alt = t("archive.poster", { id: next.id });
       }
       const join = feature.querySelector("[data-next-join]");
       const meeting = safeLink(next.meetingUrl);
@@ -101,15 +111,21 @@
       const href = escapeHTML(pageUrl(`./seminars/${encodeURIComponent(seminar.id)}/index.html`));
       const recapHref = seminar.recapTitle ? `${href}#recap` : href;
       const poster = safeAsset(seminar.posterThumbnail) || safeAsset(seminar.poster);
+      const avif = safeAsset(seminar.posterThumbnailAvif) || safeAsset(seminar.posterAvif);
       return `<article class="archive-card" data-archive-id="${escapeHTML(seminar.id)}" aria-labelledby="archive-title-${escapeHTML(seminar.id)}">
         <div class="archive-card-body${poster ? "" : " without-poster"}">
-          ${poster ? `<a class="archive-poster" href="${href}" aria-label="${escapeHTML(t("archive.poster", { id: seminar.id }))}"><img src="${escapeHTML(poster)}" alt="" width="1060" height="1484" loading="lazy" decoding="async" /></a>` : ""}
+          ${poster ? `<a class="archive-poster" href="${href}" aria-label="${escapeHTML(t("archive.poster", { id: seminar.id }))}">
+            <template><picture>
+              ${avif ? `<source type="image/avif" srcset="${escapeHTML(avif)}" />` : ""}
+              <img src="${escapeHTML(poster)}" alt="" width="1060" height="1484" loading="lazy" decoding="async" />
+            </picture></template>
+          </a>` : ""}
           <div class="archive-card-copy">
             <header class="archive-card-header"><span class="archive-volume mono">${escapeHTML(t("seminar.number", { id: seminar.id }))}</span><span class="archive-status">${escapeHTML(seminar.status)}</span></header>
             <p class="seminar-category">${escapeHTML(seminar.category)}</p>
             <h3 id="archive-title-${escapeHTML(seminar.id)}"><a href="${href}">${escapeHTML(seminar.title)}</a></h3>
             <p class="archive-summary">${escapeHTML(seminar.description)}</p>
-            <div class="archive-speaker"><div class="speaker-avatar">${person(seminar.avatar, seminar.speaker)}</div><div><strong>${escapeHTML(seminar.speaker)}</strong><span>${escapeHTML(seminar.shortAffiliation || seminar.affiliation)}</span></div></div>
+            <div class="archive-speaker"><div class="speaker-avatar"><template>${person(seminar.avatar, seminar.speaker)}</template></div><div><strong>${escapeHTML(seminar.speaker)}</strong><span>${escapeHTML(seminar.shortAffiliation || seminar.affiliation)}</span></div></div>
             <p class="archive-language">${escapeHTML(seminar.language)}</p>
             ${seminar.speakerBio ? `<p class="archive-speaker-bio"><strong>${t("archive.bio")}</strong>${escapeHTML(seminar.speakerBio)}</p>` : ""}
             <footer class="archive-card-footer"><time datetime="${escapeHTML(seminar.dateTime)}">${escapeHTML(seminar.dateTime?.replaceAll("-", "."))}</time><a class="text-link arrow-right" href="${recapHref}">${t(seminar.recapTitle ? "recap.read" : "episode.ended.action")}</a></footer>
@@ -118,6 +134,20 @@
       </article>`;
     }).join("");
     if (!past.length) archive.textContent = t("archive.empty");
+    // Native lazy loading can fetch the entire carousel several screens early.
+    // Keep its links and layout available while the hero is loading.
+    const showImages = () => {
+      archive.querySelectorAll("template").forEach((slot) => slot.replaceWith(slot.content));
+    };
+    if (past.length && "IntersectionObserver" in window) {
+      const nearArchive = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        nearArchive.disconnect();
+        showImages();
+      }, { rootMargin: "480px 0px" });
+      nearArchive.observe(archive);
+      window.addEventListener("beforeprint", showImages, { once: true });
+    } else showImages();
     const navigation = document.querySelector(".archive-navigation");
     const position = document.createElement("span");
     position.className = "archive-position";

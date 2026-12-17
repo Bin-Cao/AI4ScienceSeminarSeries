@@ -63,6 +63,10 @@
 .knot-print { pointer-events: none; }
 .knot-stage.is-rendered .knot-print { visibility: hidden; }
 #science-canvas { display: block; }
+@media print {
+  .knot-stage.is-rendered .knot-print { visibility: visible; }
+  #science-canvas, .knot-figure .knot-buttons { display: none; }
+}
 #science-canvas.is-interactive { cursor: grab; touch-action: pan-y pinch-zoom; }
 #science-canvas.is-dragging { cursor: grabbing; }
 #science-canvas:focus-visible { outline-offset: -15px; outline-color: var(--green); }
@@ -262,7 +266,7 @@
   gap: 7.5%;
 }
 .archive-card-body.without-poster { grid-template-columns: 1fr; }
-.archive-poster { display: block; width: min(100%, 390px); justify-self: center; }
+.archive-poster { display: block; width: min(100%, 390px); aspect-ratio: 5 / 7; justify-self: center; }
 .archive-card-copy { min-width: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; }
 .archive-card-copy > * { grid-column: 1 / -1; }
 .archive-card-header { grid-column: 1; gap: 14px; }
