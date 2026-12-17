@@ -18,7 +18,7 @@ window.SEMINAR_CONTENT = {
   ],
   seminars: [
     {
-      id: "001", category: "AI × COMPUTATIONAL MECHANICS", title: "智能计算力学",
+      id: "001", category: "AI × 计算力学", title: "智能计算力学",
       description: "首期圆满收官，100+ 位观众在线参与。清华大学王一铮分享 AI4PDEs 的方法与固体力学应用。",
       status: "已举办", topicNote: "第 1 期 · 中文报告", featured: false,
       dateTime: "2026-10-24", poster: "./assets/optimized/posters/seminar-001-unpacked-en.webp",
@@ -52,7 +52,8 @@ window.SEMINAR_CONTENT = {
       ]
     },
     {
-      id: "002", category: "AI × LIFE SCIENCE", title: "从 AI for Biology 到虚拟细胞",
+      id: "002", category: "AI × 生命科学", title: "从 AI for Biology 到虚拟细胞",
+      titlePhrases: ["从 AI for Biology ", "到虚拟细胞"],
       description: "从生物学基础模型到虚拟细胞，探讨细胞状态表征、多组学整合、基因扰动预测与细胞动态建模的技术路线和局限。",
       status: "已举办", topicNote: "第 2 期 · 中文报告", featured: false,
       dateTime: "2026-11-07", poster: "./assets/optimized/posters/seminar-002-en.webp",
@@ -79,7 +80,7 @@ window.SEMINAR_CONTENT = {
     },
     {
       id: "003", category: "AI × 实验自动化", title: "PUDA 如何将 AI 智能体接入真实实验",
-      titlePhrases: ["PUDA 如何将 ", "AI 智能体", "接入真实实验"],
+      titlePhrases: ["PUDA 如何将 AI 智能体", "接入真实实验"],
       description: "一次液体分装后，天平的读数怎样改变下一轮分装量？任泽坤以 PUDA 为例，讲解智能体如何操作仪器，并把每条指令和测量结果对应起来。",
       status: "活动预告", topicNote: "第 3 期 · 中文报告", featured: true,
       poster: "./assets/optimized/posters/seminar-003-en.webp",
@@ -278,7 +279,7 @@ window.SEMINAR_CONTENT = {
   const content = window.SEMINAR_CONTENT;
   const seminars = {
     "001": {
-      title: "AI for PDEs in Computational Mechanics",
+      category: "AI × Computational mechanics", title: "AI for PDEs in Computational Mechanics",
       description: "Our first session brought together 100+ attendees online. Yizheng Wang of Tsinghua University shared AI4PDEs methods and applications in solid mechanics.",
       status: "Completed", topicNote: "Session 1 · In Chinese",
       date: "24 Oct 2026, 15:00 Beijing (UTC+8)", format: "Tencent Meeting",
@@ -300,7 +301,7 @@ window.SEMINAR_CONTENT = {
       ]
     },
     "002": {
-      title: "From AI for Biology to Virtual Cells",
+      category: "AI × Life science", title: "From AI for Biology to Virtual Cells",
       description: "From biological foundation models to virtual cells: approaches and limitations in cell-state representation, multi-omics integration, genetic perturbation prediction, and cell dynamics.",
       status: "Completed", topicNote: "Session 2 · In Chinese",
       date: "7 Nov 2026, 10:00 Beijing (UTC+8)", format: "Tencent Meeting",
@@ -319,8 +320,8 @@ window.SEMINAR_CONTENT = {
       ]
     },
     "003": {
-      category: "AI × LAB AUTOMATION", title: "How PUDA Connects AI Agents to Real Experiments",
-      titlePhrases: ["How PUDA Connects ", "AI Agents to ", "Real Experiments"],
+      category: "AI × Lab automation", title: "How PUDA Connects AI Agents to Real Experiments",
+      titlePhrases: ["How PUDA ", "Connects AI Agents ", "to Real Experiments"],
       description: "After an instrument dispenses liquid, how does the balance reading change the next dispense? Zekun Ren follows one PUDA experiment from the agent’s command to the measured result.",
       status: "Upcoming", topicNote: "Session 3 · In Chinese", date: "19 Dec 2026, 20:00 Beijing (UTC+8)", format: "Tencent Meeting",
       speaker: "Zekun Ren", affiliation: "Berkeley Education Alliance for Research in Singapore (BEARS)",
@@ -448,6 +449,8 @@ window.SEMINAR_CONTENT = {
 // Reuse the localized committee profiles for speakers and hosts.
 window.SEMINAR_CONTENT.seminars.forEach((seminar) => {
   const members = window.SEMINAR_CONTENT.committee;
+  // On pages where the volume is already shown, use just the language.
+  seminar.language = seminar.topicNote?.split(" · ").pop();
   const speaker = members.find((member) => member?.id === seminar.speakerId);
   const host = members.find((member) => member?.id === seminar.hostId);
   if (speaker) Object.assign(seminar, { speaker: speaker.name, affiliation: speaker.affiliation, shortAffiliation: speaker.shortAffiliation, speakerTitle: speaker.title, speakerResearch: speaker.research, avatar: speaker.avatar, speakerBio: speaker.bio });

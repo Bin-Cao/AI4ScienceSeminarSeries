@@ -1,0 +1,261 @@
+/* Session cover */
+.episode-page { --chapter: clamp(58px, 6vw, 98px); }
+.episode-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 38%;
+  align-items: center;
+  column-gap: 10%;
+  padding-block: clamp(48px, 4.3vw, 80px);
+}
+.episode-page main { overflow: clip; }
+.episode-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 -50vw 0 57%;
+  background-color: var(--mist);
+  z-index: -1;
+}
+.episode-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--muted);
+  margin-bottom: clamp(38px, 4vw, 78px);
+  font-size: 14px;
+}
+.episode-breadcrumb > span:first-of-type { color: #94a69a; }
+.episode-breadcrumb a:hover { color: var(--forest); text-decoration: underline; text-underline-offset: 5px; }
+.episode-kicker { flex-wrap: wrap; gap: 12px; font-size: 15px; }
+.episode-kicker .status-dot { color: var(--green); }
+.episode-status { border-left: 1px solid #a5b6ac; line-height: 1.1; padding-left: 14px; margin-left: 2px; color: var(--muted); }
+#episode-title { margin: 24px 0 22px; font-size: clamp(44px, 4.7vw, 76px); line-height: 1.06; }
+:lang(zh) #episode-title { font-size: clamp(36px, 3.7vw, 60px); line-height: 1.38; letter-spacing: .01em; }
+.episode-lead { color: var(--body); font-size: clamp(17px, 1.3vw, 20px); line-height: 1.72; max-width: 54ch; }
+:lang(zh) .episode-lead { line-height: 1.95; }
+.episode-quick-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  color: var(--body);
+  font-size: 15px;
+}
+.episode-quick-meta > span { display: inline-flex; align-items: center; gap: 11px; }
+.episode-quick-meta > :first-child { flex-basis: 100%; }
+.episode-quick-meta .icon { color: var(--green); }
+.session-language { padding-left: 18px; line-height: 1.2; border-left: 1px solid #adbbb2; }
+.episode-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 34px; }
+.session-live-note { font-size: 13px; color: var(--muted); margin-top: 22px; }
+.session-poster-feature { width: min(100%, 430px); justify-self: center; }
+.session-seminar-poster { display: block; }
+.session-seminar-poster img { display: block; width: 100%; transition: transform .55s var(--ease); }
+.session-seminar-poster:hover img { transform: translateY(-5px); }
+.session-poster-caption { display: flex; align-items: center; gap: 10px; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: 16px; }
+.session-poster-caption span:last-child { color: var(--forest); white-space: nowrap; }
+.session-seminar-poster:hover .session-poster-caption span:last-child { text-decoration: underline; text-underline-offset: 5px; }
+@media (prefers-reduced-motion: no-preference) {
+  .episode-hero-copy, .session-poster-feature { animation: arrive .72s var(--ease) backwards; }
+  .session-poster-feature { animation-delay: 100ms; }
+}
+
+/* One shared column for the talk, recap and people */
+.session-recap, .episode-overview, .session-person-profile {
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr);
+  column-gap: 7%;
+  align-items: start;
+  padding-block: var(--chapter);
+  border-top: 1px solid var(--line);
+}
+.episode-section-label .eyebrow, .session-profile-heading .eyebrow, .episode-participate .eyebrow {
+  font: italic 23px/1.2 var(--title);
+  color: var(--copper);
+  margin-bottom: 18px;
+}
+.episode-section-label .eyebrow::after, .session-profile-heading .eyebrow::after, .episode-participate .eyebrow::after {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 1px;
+  background: currentColor;
+  opacity: .55;
+}
+.episode-page main h2 { font-size: clamp(34px, 3vw, 47px); line-height: 1.18; }
+:lang(zh) .episode-page main h2 { font-size: clamp(28px, 2.35vw, 40px); letter-spacing: .015em; line-height: 1.42; }
+.session-keywords { color: var(--green); font-size: 15px; line-height: 1.7; }
+.episode-overview-body, .session-recap-body, .session-profile-content { max-width: 810px; }
+.episode-detail, .episode-outcome p, .episode-person-bio, .session-recap-body p {
+  white-space: pre-line;
+  color: var(--body);
+  font-size: 17px;
+  line-height: 1.82;
+  margin-top: 20px;
+}
+:lang(zh) :is(.episode-detail,.episode-outcome p,.episode-person-bio,.session-recap-body p) { line-height: 2; }
+.session-subheading { margin-top: 42px; }
+.episode-topics { margin-top: 17px; border-bottom: 1px solid var(--line); }
+.episode-topic {
+  display: grid;
+  align-items: baseline;
+  gap: 7px 16px;
+  grid-template-columns: 35px minmax(0, 1fr);
+  padding-block: 24px;
+  border-top: 1px solid var(--line);
+}
+.episode-topic .mono { font: italic 19px/1 var(--title); color: var(--copper); }
+.episode-topic h3 { font-size: 24px; line-height: 1.35; }
+:lang(zh) .episode-topic h3 { font-size: 20px; line-height: 1.65; }
+.episode-topic p { grid-column: 2; font-size: 16px; line-height: 1.8; color: var(--body); }
+.session-audience { margin-top: 24px; font-size: 15px; line-height: 1.8; color: var(--muted); }
+.session-audience strong { color: var(--ink); }
+.episode-outcome { margin-top: 40px; }
+.episode-outcome p { margin-top: 12px; }
+.session-audience .text-link, .session-person-research a { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #85a995; }
+.session-audience .text-link { display: inline; }
+.session-audience .text-link::before { content: none; }
+.session-audience .text-link:hover { text-decoration-color: currentColor; }
+.recap-attendance { display: grid; line-height: 1.5; gap: 6px; margin-top: 38px; font-size: 15px; color: var(--muted); }
+.recap-attendance strong { font: 410 clamp(58px, 5.5vw, 90px)/1 var(--title); color: var(--ink); }
+.session-recap-figure { margin-top: 28px; }
+.session-recap-figure img { width: 100%; height: auto; }
+.session-recap-figure figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
+
+.session-people { padding: 0; display: grid; grid-auto-rows: 1fr; }
+.session-profile-content { display: grid; grid-template-columns: 144px minmax(0, 1fr); column-gap: clamp(24px, 2.75vw, 44px); align-content: start; }
+.session-profile-photo { width: 144px; height: 216px; grid-row: span 2; background: var(--mist); }
+.session-profile-photo img { width: 100%; height: 100%; object-fit: cover; }
+.session-profile-identity h3 { margin-bottom: 14px; font-size: clamp(30px, 2.55vw, 40px); line-height: 1.2; }
+:lang(zh) .session-profile-identity h3 { font-size: clamp(25px, 2.1vw, 34px); line-height: 1.38; }
+.session-profile-identity p { font-size: 15px; color: var(--body); margin-top: 6px; }
+.session-profile-identity .session-person-title { font-weight: 500; color: var(--ink); }
+.session-profile-identity .session-person-research { font-size: 14px; margin-top: 12px; color: var(--muted); }
+.episode-person-bio { font-size: 16px; margin-top: 24px; }
+.episode-participate {
+  padding: clamp(40px, 5vw, 78px);
+  display: grid;
+  grid-template-columns: 1fr 39%;
+  gap: 8%;
+  align-items: center;
+  background: var(--mist);
+  margin-bottom: var(--chapter);
+}
+.episode-participate [data-registration-note] { color: var(--body); line-height: 1.85; margin-top: 18px; }
+.episode-registration {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding-left: clamp(30px, 4vw, 66px);
+  border-left: 1px solid #b6c8bb;
+}
+.registration-status, .session-meeting-number { display: flex; align-items: center; gap: 12px; }
+.registration-status { color: var(--green); font-size: 15px; }
+.session-meeting-number { flex-wrap: wrap; color: var(--body); font-size: 14px; }
+.session-meeting-number strong { color: var(--ink); font: 500 clamp(24px, 2vw, 32px)/1.12 var(--title); font-variant-numeric: tabular-nums; }
+.session-meeting-number .copy-number { margin-left: -10px; }
+.session-meeting-url { font-size: 14px; }
+.episode-footer { display: flex; justify-content: space-between; align-items: center; gap: 30px; border-top: 1px solid var(--line); padding-block: 46px; }
+.episode-footer .mono { color: var(--muted); font-size: 13px; }
+
+@media (max-width: 1100px) {
+  .episode-hero { column-gap: 8%; }
+  .episode-hero::before { left: 58%; }
+  .episode-breadcrumb { margin-bottom: 32px; }
+  .episode-quick-meta { font-size: 14px; }
+  .episode-actions { gap: 16px 22px; }
+  .episode-actions .button { padding-inline: 16px; gap: 12px; }
+  .session-recap, .episode-overview, .session-person-profile { grid-template-columns: 25% minmax(0, 1fr); column-gap: 6%; }
+  .episode-page main h2 { font-size: 32px; }
+  :lang(zh) .episode-page main h2 { font-size: 26px; }
+  .episode-participate { gap: 6%; grid-template-columns: 1fr 42%; padding: 42px; }
+  .episode-registration { padding-left: 30px; }
+}
+@media (max-width: 960px) {
+  .episode-hero { column-gap: 6%; grid-template-columns: minmax(0, 1fr) 39%; }
+  #episode-title { font-size: 41px; }
+  :lang(zh) #episode-title { font-size: 3.7vw; }
+  .episode-breadcrumb { margin-bottom: 26px; }
+  .episode-kicker { font-size: 14px; }
+  .episode-lead { font-size: 16px; }
+  .episode-actions { gap: 15px; }
+  .episode-actions .button, .episode-actions .text-link { font-size: 14px; }
+  .episode-actions .button { padding-inline: 12px; }
+  .session-poster-caption { font-size: 12px; }
+  .session-recap, .episode-overview, .session-person-profile { grid-template-columns: 100%; gap: 28px; }
+  .episode-section-label:not(.session-recap .episode-section-label), .session-profile-heading { display: flex; align-items: center; gap: 20px; }
+  .episode-section-label .eyebrow, .session-profile-heading .eyebrow { margin: 0; }
+  .episode-section-label .eyebrow::after, .session-profile-heading .eyebrow::after { width: 32px; }
+  .session-recap .episode-section-label { display: flex; flex-wrap: wrap; gap: 14px 25px; justify-content: space-between; align-items: center; }
+  .recap-attendance { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; align-items: baseline; }
+  .recap-attendance strong { font-size: 41px; }
+  .episode-participate { gap: 5%; padding: 32px; grid-template-columns: 1fr 46%; }
+  .episode-registration { padding-left: 22px; }
+  .episode-registration .button { font-size: 14px; padding-inline: 14px; }
+  .session-meeting-number { gap: 8px; }
+}
+@media (max-width: 760px) {
+  .episode-page { --chapter: 50px; }
+  .episode-hero { grid-template-columns: 100%; gap: 38px; padding-block: 24px 0; }
+  .episode-hero::before { display: none; }
+  .episode-breadcrumb { font-size: 13px; margin-bottom: 30px; gap: 12px; }
+  .episode-kicker { font-size: 13px; gap: 9px; }
+  .episode-status { padding-left: 10px; }
+  #episode-title { font-size: clamp(36px, 9vw, 50px); margin-block: 19px; line-height: 1.12; }
+  :lang(zh) #episode-title { font-size: clamp(24px, 6.9vw, 39px); }
+  .episode-lead { font-size: 16px; }
+  .episode-quick-meta { margin-top: 22px; padding-top: 20px; gap: 12px 15px; }
+  .episode-quick-meta > span { gap: 9px; }
+  .episode-quick-meta .icon { width: 18px; height: 18px; }
+  .session-language { padding-left: 15px; }
+  .episode-actions { margin-top: 25px; gap: 14px 21px; }
+  .episode-actions .button { padding-inline: 18px; }
+  .session-live-note { margin-top: 17px; }
+  .session-poster-feature { position: relative; padding-block: 32px; }
+  .session-poster-feature::before { content: ""; position: absolute; inset: 0 -50vw; z-index: -1; background-color: var(--mist); }
+  .session-poster-caption { margin-top: 12px; font-size: 13px; }
+  .episode-section-label .eyebrow, .session-profile-heading .eyebrow, .episode-participate .eyebrow { font-size: 19px; gap: 10px; }
+  .episode-page main h2 { font-size: 31px; }
+  :lang(zh) .episode-page main h2 { font-size: 25px; }
+  .session-recap, .episode-overview, .session-person-profile { gap: 22px; }
+  .session-keywords { font-size: 14px; }
+  .episode-detail, .episode-outcome p, .episode-person-bio, .session-recap-body p { font-size: 16px; }
+  .session-subheading, .episode-outcome { margin-top: 32px; }
+  .episode-topic { grid-template-columns: 22px 1fr; gap: 7px 13px; padding-block: 20px; }
+  .episode-topic h3 { font-size: 22px; }
+  :lang(zh) .episode-topic h3 { font-size: 18px; }
+  .episode-topic p, .session-audience { font-size: 15px; }
+  .session-people { grid-auto-rows: auto; }
+  .session-profile-content { grid-template-columns: 96px minmax(0,1fr); gap: 0 19px; }
+  .session-profile-photo { width: 96px; height: 144px; grid-row: auto; }
+  .session-profile-identity h3 { font-size: 25px; margin-bottom: 9px; }
+  :lang(zh) .session-profile-identity h3 { font-size: 22px; }
+  .session-profile-identity p { font-size: 14px; }
+  .session-profile-identity .session-person-research { font-size: 13px; margin-top: 8px; }
+  .episode-person-bio { grid-column: 1 / -1; margin-top: 21px; }
+  .episode-participate {
+    width: 100%;
+    padding: 42px var(--side);
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 0;
+  }
+  .episode-registration { border: 0; border-top: 1px solid #b6c8bb; padding: 24px 0 0; gap: 16px; }
+  .session-meeting-number strong { font-size: 26px; }
+  .episode-footer { padding-block: 32px; flex-wrap: wrap; gap: 18px; border-top: none; }
+  .episode-footer p { order: 1; width: 100%; }
+}
+@media (max-width: 420px) {
+  .episode-actions .button { padding-inline: 13px; }
+  .episode-actions { gap: 16px; }
+  .episode-actions .button.arrow-external::after { display: none; }
+  .episode-actions .text-link { gap: 5px; }
+  .episode-breadcrumb { font-size: 12px; }
+}
+@media (max-width: 360px) {
+  #episode-title { font-size: 9.6vw; }
+  .episode-quick-meta > :first-child { font-size: 13px; gap: 7px; }
+}

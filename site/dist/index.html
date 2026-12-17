@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f8f9f3" />
+    <meta name="theme-color" content="#f8f7f2" />
     <meta name="description" content="AI for Science researchers share how they develop ideas, spot opportunities, solve problems, build models, debug, and tune parameters. Every detail welcome. Live only." data-i18n-content="meta.home.description" />
     <meta property="og:title" content="Unpacked Seminar · 研透论坛" data-i18n-content="meta.home.title" />
     <meta property="og:description" content="From research ideas and opportunities to building models, debugging, and tuning parameters. Researchers sharing the full working process, step by step. No recordings or replays." data-i18n-content="meta.home.og" />
@@ -20,6 +20,7 @@
     <script defer src="./i18n.js"></script>
     <script defer src="./content.js"></script>
     <script defer src="./app.js"></script>
+    <script defer src="./trefoil.js"></script>
   </head>
   <body class="home-page">
     <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
@@ -44,12 +45,12 @@
           <span class="brand-type" data-i18n="brand.wordmark">Unpacked<span>AI4S SEMINAR</span></span>
         </a>
         <nav class="desktop-nav" aria-label="Main navigation" data-i18n-aria-label="nav.aria">
-          <a href="#seminars" data-i18n="nav.sessions">Sessions</a><a href="#archive" data-i18n="nav.archive">Archive</a><a href="#about" data-i18n="nav.about">About</a><a href="#people" data-i18n="nav.committee">Committee</a>
+          <a href="#seminars" data-i18n="nav.sessions">Seminars</a><a href="#archive" data-i18n="nav.archive">Archive</a><a href="#about" data-i18n="nav.about">About</a><a href="#people" data-i18n="nav.committee">Committee</a>
         </nav>
-        <div class="header-actions"><button class="button button-dark header-join" data-join="attend" data-i18n="nav.join">Join us</button><nav class="language-switch" aria-label="Choose language" data-i18n-aria-label="language.aria"><a href="?lang=en" data-language="en" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><span aria-hidden="true">/</span><a href="?lang=zh" data-language="zh" lang="zh-CN" hreflang="zh-CN" aria-label="中文">中文</a></nav><button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation" data-i18n-aria-label="nav.open"><span></span><span></span></button></div>
+        <div class="header-actions"><button class="button button-dark header-join" data-join="attend" data-i18n="nav.join">Get involved</button><nav class="language-switch" aria-label="Choose language" data-i18n-aria-label="language.aria"><a href="?lang=en" data-language="en" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a><span aria-hidden="true">/</span><a href="?lang=zh" data-language="zh" lang="zh-CN" hreflang="zh-CN" aria-label="中文">中文</a></nav><button class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation" data-i18n-aria-label="nav.open"><span></span><span></span></button></div>
       </div>
       <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" data-i18n-aria-label="nav.mobile" hidden>
-        <a href="#seminars" data-i18n="nav.sessions">Sessions</a><a href="#archive" data-i18n="nav.archive">Archive</a><a href="#about" data-i18n="nav.about">About</a><a href="#people" data-i18n="nav.committee">Committee</a><button data-join="attend" data-i18n="nav.join.mobile">Join us</button>
+        <a href="#seminars" data-i18n="nav.sessions">Seminars</a><a href="#archive" data-i18n="nav.archive">Archive</a><a href="#about" data-i18n="nav.about">About</a><a href="#people" data-i18n="nav.committee">Committee</a><button data-join="attend" data-i18n="nav.join.mobile">Get involved</button>
       </nav>
     </header>
 
@@ -58,62 +59,41 @@
         <div class="masthead container">
           <div class="masthead-copy">
             <p class="home-kicker" data-i18n="hero.eyebrow">AI for Science</p>
-            <h1 id="hero-title" data-i18n="hero.title">Real tech.<br/><em>Real experience.</em></h1>
-            <p class="masthead-description" data-i18n="hero.description">A forum for young researchers to share how their work gets done, from the first idea to experiments, debugging, and tuning.</p>
+            <h1 id="hero-title" data-i18n="hero.title"><span>Real tech</span> <span>Real <em>experience</em></span></h1>
+            <p class="masthead-description" data-i18n="hero.description">A forum for young researchers to talk through the choices, experiments and setbacks behind their work.</p>
             <div class="masthead-actions">
-              <a class="button button-dark" href="#seminars" data-i18n="hero.next">Explore sessions</a>
-              <a class="text-link" href="#archive" data-i18n="archive.title">Past conversations</a>
+              <a class="button button-dark arrow-down" href="#seminars" data-i18n="hero.next">Next seminar</a>
+              <a class="text-link arrow-right" href="#archive" data-i18n="archive.title">Past seminars</a>
             </div>
-            <p class="masthead-live"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.live">Live only · No recordings or replays</span></p>
+            <p class="masthead-live"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.live">Live only, no recordings or replays</span></p>
           </div>
           <figure class="knot-figure">
             <div class="knot-stage">
-              <canvas id="science-canvas" role="img" aria-label="A rotating three-dimensional trefoil knot" data-i18n-aria-label="hero.art"></canvas>
+              <img class="knot-print" src="./assets/optimized/trefoil.webp"
+                   srcset="./assets/optimized/trefoil-thumb.webp 820w, ./assets/optimized/trefoil.webp 1480w"
+                   sizes="(max-width: 760px) min(95vw, 460px), (max-width: 1190px) 51vw, min(48vw, 742px)"
+                   width="1480" height="1184" alt="" fetchpriority="high" decoding="async" />
+              <canvas id="science-canvas" role="img" aria-label="A three-dimensional knot of green and gold threads" data-i18n-aria-label="hero.art"></canvas>
             </div>
-            <figcaption class="knot-controls">
-              <div class="knot-caption">
-                <span data-i18n="hero.figure">Trefoil knot</span>
-                <small data-i18n="hero.figure.hint" data-figure-hint hidden>Drag to rotate</small>
-              </div>
-              <div class="knot-buttons">
-                <button class="figure-toggle" type="button" aria-controls="science-canvas" data-figure-toggle hidden>
-                  <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
-                  <span data-i18n="hero.pause">Pause</span>
-                </button>
-                <button class="figure-reset" type="button" aria-controls="science-canvas" aria-label="Reset trefoil view" data-i18n-aria-label="hero.reset" data-i18n-title="hero.reset" data-figure-reset hidden>
-                  <svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>
-                </button>
-              </div>
-            </figcaption>
+            <div class="knot-buttons">
+              <button class="figure-toggle" type="button" aria-controls="science-canvas" aria-label="Pause animation" data-figure-toggle hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
+              </button>
+              <button class="figure-reset" type="button" aria-controls="science-canvas" aria-label="Reset view" data-i18n-aria-label="hero.reset" data-figure-reset hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>
+              </button>
+            </div>
           </figure>
         </div>
       </section>
 
-      <div class="session-preview container" data-next-preview>
-        <a class="session-preview-link" data-next-preview-link href="./seminars/003/index.html">
-          <span class="session-preview-label"><span class="home-kicker" data-i18n="sessions.title">Upcoming seminar</span><span class="mono" data-next-preview-volume>VOL. 003</span></span>
-          <span class="session-preview-topic">
-            <strong data-next-preview-title>How PUDA Connects AI Agents to Real Experiments</strong>
-            <time data-next-preview-date datetime="2026-12-19">19 Dec 2026, 20:00 Beijing (UTC+8)</time>
-          </span>
-          <span class="session-preview-action" data-i18n="card.open">Session details</span>
-        </a>
-      </div>
-
-      <div class="research-topics container">
-        <p id="topics-label" class="home-kicker" data-i18n="topics.aria">Research areas</p>
-        <ul aria-labelledby="topics-label">
-          <li data-i18n="topics.ai">Artificial intelligence</li>
-          <li data-i18n="topics.life">Life science</li>
-          <li data-i18n="topics.matter">Physical science</li>
-          <li data-i18n="topics.computing">Scientific computing</li>
-        </ul>
-      </div>
-
       <section id="seminars" class="next-session" aria-labelledby="next-heading">
         <div class="container next-feature">
+          <div class="next-line">
+            <p class="next-kicker"><span class="status-dot" aria-hidden="true"></span><span class="home-kicker" data-i18n="sessions.title">Up next</span><span class="mono" data-next-volume>Vol. 003</span><span data-next-language>In Chinese</span></p>
+            <p class="next-date"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><time data-next-date datetime="2026-12-19">19 Dec 2026, 20:00 Beijing (UTC+8)</time></p>
+          </div>
           <div class="next-copy">
-            <p class="next-kicker"><span class="home-kicker" data-i18n="sessions.title">Upcoming seminar</span><span class="mono" data-next-volume>VOL. 003</span></p>
             <h2 id="next-heading">How PUDA Connects AI Agents to Real Experiments</h2>
             <p class="next-speaker">
               <span class="next-person-photo" data-next-avatar><img src="./assets/optimized/speakers/zekun-ren.webp" alt="" width="52" height="52" decoding="async" /></span>
@@ -121,10 +101,14 @@
             </p>
             <p class="next-description" data-next-description>After an instrument dispenses liquid, how does the balance reading change the next dispense? Zekun Ren follows one PUDA experiment from the agent’s command to the measured result.</p>
             <div class="next-schedule">
-              <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><time data-next-date datetime="2026-12-19">19 Dec 2026, 20:00 Beijing (UTC+8)</time></p>
-              <p><svg class="icon" aria-hidden="true"><use href="#i-screen"/></svg><span><span data-next-language>Session 3 · In Chinese</span><span data-next-platform> · Tencent Meeting · 455-193-450</span></span></p>
+              <p>
+                <svg class="icon" aria-hidden="true"><use href="#i-screen"/></svg>
+                <span data-next-platform>Tencent Meeting</span>
+                <span data-meeting-number>455-193-450</span>
+                <button type="button" class="copy-number" data-copy-meeting data-i18n-aria-label="meeting.copy" data-i18n-title="meeting.copy" aria-label="Copy meeting ID" hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+              </p>
             </div>
-            <div class="next-actions"><a class="button button-dark" data-next-detail href="./seminars/003/index.html" data-i18n="card.open">Session details</a><a class="text-link" data-next-join href="https://meeting.tencent.com/dm/9qJS6vnVKf2c" rel="noopener noreferrer" target="_blank" data-i18n="meeting.join">Open Tencent Meeting</a></div>
+            <div class="next-actions"><a class="button button-dark arrow-right" data-next-detail href="./seminars/003/index.html" data-i18n="card.open">View details</a><a class="text-link arrow-external" data-next-join href="https://meeting.tencent.com/dm/9qJS6vnVKf2c" rel="noopener noreferrer" target="_blank" data-i18n="meeting.join">Open Tencent Meeting</a></div>
           </div>
           <a class="next-poster" data-next-detail href="./seminars/003/index.html"><img src="./assets/optimized/posters/seminar-003-en.webp" alt="Session 003 poster — How PUDA Connects AI Agents to Real Experiments" width="1060" height="1484" loading="eager" fetchpriority="high" decoding="async" /></a>
         </div>
@@ -134,8 +118,8 @@
       <section class="section container seminars-section" id="archive" aria-labelledby="seminars-title">
         <div class="section-heading archive-heading">
           <div>
-            <h2 id="seminars-title" data-i18n="archive.title">Past conversations</h2>
-            <p class="archive-count"><strong id="past-count">2</strong> <span data-i18n="archive.completed">sessions completed</span></p>
+            <h2 id="seminars-title" data-i18n="archive.title">Past seminars</h2>
+            <p class="archive-count"><strong id="past-count">2</strong> <span data-i18n="archive.completed">seminars</span></p>
           </div>
           <div class="archive-navigation" hidden>
             <button type="button" class="archive-play" aria-controls="past-sessions" data-archive-play hidden>Pause rotation</button>
@@ -144,30 +128,40 @@
           </div>
         </div>
         <div class="archive-track" id="past-sessions" role="region" aria-labelledby="seminars-title" tabindex="0"></div>
-        <p class="archive-policy" data-i18n="archive.policy">Topics and speaker information stay here. No recordings or replays.</p>
+        <p class="archive-policy" data-i18n="archive.policy">Read about the speakers and their work. Recordings are not available.</p>
       </section>
 
       <section class="about-section" id="about" aria-labelledby="about-title">
         <div class="container about-layout">
           <div class="about-intro">
-            <h2 id="about-title" data-i18n="about.title">Research in practice<br/><span class="serif-accent">Every detail welcome</span></h2>
-            <p data-i18n="about.description">A conversation among researchers doing the work. Share how an idea took shape, the opportunity you saw, and how you solved the problem. Bring the decisions and practical steps your peers can build on.</p>
+            <p class="home-kicker" data-i18n="about.label">About the forum</p>
+            <h2 id="about-title" data-i18n="about.title">How research<br/><em>really happens</em></h2>
+            <p data-i18n="about.description">At Unpacked Seminar, the researcher who invites each speaker also hosts the discussion. Bring a question from your own work and ask it live.</p>
           </div>
           <div class="principles">
             <article class="principle">
-              <h3 data-i18n="principle.1.title">How the idea took shape</h3>
-              <p data-i18n="principle.1.text">Why was the problem worth tackling? Where did the idea come from, and what opportunity did you see? Explain where existing methods fell short, how you framed the problem, and why you chose your approach.</p>
+              <h3 data-i18n="principle.1.title">Where did the idea come from?</h3>
+              <p data-i18n="principle.1.text">Which observation got you started? Tell us where the existing methods fell short and how you chose a different approach.</p>
             </article>
             <article class="principle">
-              <h3 data-i18n="principle.2.title">How you built and tuned the model</h3>
-              <p data-i18n="principle.2.text">Walk through the architecture, data preparation, and loss function. Share how you chose and tuned the learning rate and batch size, along with experimental settings, baselines, and implementation details.</p>
+              <h3 data-i18n="principle.2.title">What went into the experiment?</h3>
+              <p data-i18n="principle.2.text">Walk us through a decision about data, architecture or training. Which comparison told you the change mattered?</p>
             </article>
             <article class="principle">
-              <h3 data-i18n="principle.3.title">How you debugged and iterated</h3>
-              <p data-i18n="principle.3.text">How did you trace an error, diagnose a run that would not converge, or investigate an unexpected result? Share what you checked, the attempts that failed, and the changes that worked. Make room for peers to ask about every step.</p>
+              <h3 data-i18n="principle.3.title">What did you try when it failed?</h3>
+              <p data-i18n="principle.3.text">Take us back to a run that failed. What did you check first, what did you rule out and what finally worked?</p>
             </article>
           </div>
         </div>
+      <div class="research-topics container">
+        <p id="topics-label" class="home-kicker" data-i18n="topics.aria">Research areas</p>
+        <ul aria-labelledby="topics-label">
+          <li data-i18n="topics.ai">Artificial intelligence</li>
+          <li data-i18n="topics.life">Life science</li>
+          <li data-i18n="topics.matter">Physical science</li>
+          <li data-i18n="topics.computing">Scientific computing</li>
+        </ul>
+      </div>
       </section>
 
       <section class="section container founder-section" id="founder" aria-labelledby="founder-name">
@@ -183,7 +177,7 @@
             </div>
             <p class="founder-position"><strong id="founder-title">Research Scientist</strong><span id="founder-affiliation">Huawei Noah’s Ark Lab, London</span></p>
           </div>
-          <a class="button button-light founder-website" id="founder-homepage" href="https://www.caobin.asia/" rel="noopener noreferrer" target="_blank" data-i18n="profile.website">Visit personal website</a>
+          <a class="text-link arrow-external founder-website" id="founder-homepage" href="https://www.caobin.asia/" rel="noopener noreferrer" target="_blank" data-i18n="profile.website">Visit personal website</a>
           <div class="founder-bio">
             <div>
               <h3 data-i18n="founder.research.title">Research focus</h3>
@@ -200,31 +194,32 @@
       <section class="section container people-section" id="people" aria-labelledby="people-title">
         <div class="section-heading people-heading">
           <div>
-            <h2 id="people-title" data-i18n="people.committee">Academic &amp; Organizing Committee</h2>
-            <p data-i18n="people.intro">Our speakers and committee members are active researchers. The committee shapes topics and invites speakers, with a shared focus on technical depth and practical value.</p>
+            <h2 id="people-title" data-i18n="people.committee">Academic &amp; organizing committee</h2>
+            <p data-i18n="people.intro">Our committee members are active researchers. They choose topics, invite speakers and host the discussions.</p>
           </div>
         </div>
         <div class="committee-grid" id="committee-grid"></div>
-        <p class="committee-note" id="committee-note" data-i18n="people.count.static">10 members so far. More active researchers are being invited.</p>
       </section>
 
-      <section class="join-section container" id="join" aria-labelledby="join-title">
+      <section class="join-section" id="join" aria-labelledby="join-title">
+        <div class="container join-layout">
         <div class="join-copy">
-          <h2 id="join-title" data-i18n="join.title">Bring your questions<br/>Join the conversation</h2>
-          <p data-i18n="join.description">Training a model, running an experiment, or working through a hard problem?<br class="desktop-break"/>Come talk methods and exchange experience.</p>
+          <h2 id="join-title" data-i18n="join.title">Join the<br/><em>conversation</em></h2>
+          <p data-i18n="join.description">Follow upcoming seminars, suggest someone whose work you admire or help organize a discussion.</p>
           <div class="join-actions">
             <button class="button button-dark" data-join="attend" data-i18n="join.follow">Follow the series</button>
             <button class="button join-wechat" data-wechat data-i18n-aria-label="wechat.aria" aria-label="View the QR code for SciMindBin on WeChat"><svg class="icon" aria-hidden="true"><use href="#i-wechat"/></svg><span data-i18n="join.wechat">WeChat</span></button>
           </div>
         </div>
         <div class="join-options">
-          <a class="join-option" href="#seminars"><span><strong data-i18n="join.next.title">Find your next session</strong><small data-i18n="join.next.text">Explore topics, speakers, and session details</small></span></a>
-          <button class="join-option" data-join="speaker"><span><strong data-i18n="join.speaker.title">Recommend a speaker</strong><small data-i18n="join.speaker.text">Bring a method or experience worth discussing</small></span></button>
+          <a class="join-option" href="#seminars"><span><strong data-i18n="join.next.title">Next seminar</strong><small data-i18n="join.next.text">See the topic, speaker and meeting time</small></span></a>
+          <button class="join-option" data-join="speaker"><span><strong data-i18n="join.speaker.title">Recommend a speaker</strong><small data-i18n="join.speaker.text">Tell us about their research</small></span></button>
           <button class="join-option" data-join="build"><span><strong data-i18n="join.build.title">Collaborate & support</strong><small data-i18n="join.build.text">Get in touch about organizing or sponsorship</small></span></button>
+        </div>
         </div>
       </section>
 
-      <section class="faq-section container" aria-labelledby="faq-title"><div><h2 id="faq-title" data-i18n="faq.title">Before you join</h2></div><div class="faq-list"><details><summary data-i18n="faq.1.q">Who is this series for?<svg class="icon"><use href="#i-plus"/></svg></summary><p data-i18n="faq.1.a">A forum centered on young researchers in AI for Science, open to students, researchers, and practitioners who want to discuss methods and exchange experience. Any suggested background will be listed with each session.</p></details><details><summary data-i18n="faq.2.q">When and how do sessions take place?<svg class="icon"><use href="#i-plus"/></svg></summary><p data-i18n="faq.2.a">Topics, speakers, dates, and joining details are posted on this website as they are confirmed, with updates on SciMindBin on WeChat. Follow the website or select the WeChat icon to scan the QR code. Every session includes live discussion, with no recordings or replays.</p></details><details><summary data-i18n="faq.3.q">Will there be recordings or replays?<svg class="icon"><use href="#i-plus"/></svg></summary><p data-i18n="faq.3.a">No. Sessions are never recorded and no replays are provided. We also ask participants not to record. Past pages retain only the topic and speaker information. Join live, ask questions, and take useful experience back to your research.</p></details><details><summary data-i18n="faq.4.q">How can I recommend a speaker or support the series?<svg class="icon"><use href="#i-plus"/></svg></summary><p data-i18n="faq.4.a">Recommend an active researcher, or put yourself forward. Send the speaker’s name, research area, proposed topic, and relevant links to <a class="email-link" href="mailto:bincao@hkust-gz.edu.cn">bincao@hkust-gz.edu.cn</a>. The inviter also hosts the session. For collaboration or sponsorship, email the same address with how you would like to contribute.</p></details></div></section>
+      <section class="faq-section container" aria-labelledby="faq-title"><div><h2 id="faq-title" data-i18n="faq.title">Common questions</h2></div><div class="faq-list"><details><summary data-i18n="faq.1.q">Who is this series for?<svg class="icon"><use href="#i-plus"/></svg></summary><p data-i18n="faq.1.a">A forum centered on young researchers in AI for Science, open to students, researchers, and practitioners who want to discuss methods and exchange experience. Any suggested background will be listed with each session.</p></details><details><summary data-i18n="faq.2.q">When and how do sessions take place?<svg class="icon"><use href="#i-plus"/></svg></summary><p data-i18n="faq.2.a">Topics, speakers, dates, and joining details are posted on this website as they are confirmed, with updates on SciMindBin on WeChat. Follow the website or select the WeChat icon to scan the QR code. Every session includes live discussion, with no recordings or replays.</p></details><details><summary data-i18n="faq.3.q">Will there be recordings or replays?<svg class="icon"><use href="#i-plus"/></svg></summary><p data-i18n="faq.3.a">No. Sessions are never recorded and no replays are provided. We also ask participants not to record. Past pages retain only the topic and speaker information. Join live, ask questions, and take useful experience back to your research.</p></details><details><summary data-i18n="faq.4.q">How can I recommend a speaker or support the series?<svg class="icon"><use href="#i-plus"/></svg></summary><p data-i18n="faq.4.a">Recommend an active researcher, or put yourself forward. Send the speaker’s name, research area, proposed topic, and relevant links to <a class="email-link" href="mailto:bincao@hkust-gz.edu.cn">bincao@hkust-gz.edu.cn</a>. The inviter also hosts the session. For collaboration or sponsorship, email the same address with how you would like to contribute.</p></details></div></section>
       <section class="acknowledgements-section" id="acknowledgements" aria-labelledby="acknowledgements-title">
         <div class="container">
           <div class="acknowledgements-heading">
@@ -238,7 +233,7 @@
 
     </main>
 
-    <footer class="site-footer"><div class="container"><div class="footer-main"><a class="brand" href="#" aria-label="Back to home" data-i18n-aria-label="footer.home"><svg class="brand-mark unpacked-mark" viewBox="0 0 68 44" aria-hidden="true"><rect width="68" height="44" rx="4" fill="currentColor"/><text x="34" y="30" text-anchor="middle" font-family="Songti SC, STSong, Noto Serif SC, serif" font-size="27" font-weight="700" letter-spacing="1" fill="#f8f9f5" stroke="none">研透</text></svg><span class="brand-type" data-i18n="brand.wordmark">Unpacked<span>AI4S SEMINAR</span></span></a><p data-i18n="footer.tagline">Real tech. Real experience.<br/><span>Live conversations that move research forward.</span></p><a class="back-top text-link" href="#" data-i18n="footer.top">Back to top</a></div><div class="footer-bottom"><span>© <span id="year">2026</span> <span data-i18n="brand.name">Unpacked Seminar</span></span><a href="mailto:bincao@hkust-gz.edu.cn">bincao@hkust-gz.edu.cn</a></div></div></footer>
+    <footer class="site-footer"><div class="container"><div class="footer-main"><a class="brand" href="#" aria-label="Back to home" data-i18n-aria-label="footer.home"><svg class="brand-mark unpacked-mark" viewBox="0 0 68 44" aria-hidden="true"><rect width="68" height="44" rx="4" fill="currentColor"/><text x="34" y="30" text-anchor="middle" font-family="Songti SC, STSong, Noto Serif SC, serif" font-size="27" font-weight="700" letter-spacing="1" fill="#f8f9f5" stroke="none">研透</text></svg><span class="brand-type" data-i18n="brand.wordmark">Unpacked<span>AI4S SEMINAR</span></span></a><p data-i18n="footer.tagline">Real tech &ensp; Real experience</p><a class="back-top text-link arrow-up" href="#" data-i18n="footer.top">Back to top</a></div><div class="footer-bottom"><span>© <span id="year">2026</span> <span data-i18n="brand.name">Unpacked Seminar</span></span><a href="mailto:bincao@hkust-gz.edu.cn">bincao@hkust-gz.edu.cn</a></div></div></footer>
 
     <dialog id="info-dialog" aria-labelledby="dialog-title"><div class="dialog-shell"><button class="dialog-close icon-button" aria-label="Close dialog" data-i18n-aria-label="dialog.close"><svg class="icon"><use href="#i-close"/></svg></button><p class="eyebrow" id="dialog-eyebrow"></p><h2 id="dialog-title"></h2><div id="dialog-body"></div><div id="dialog-actions"></div></div></dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

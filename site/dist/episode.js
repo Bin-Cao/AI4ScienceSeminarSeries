@@ -6,9 +6,8 @@
   const set = (selector, text) => { document.querySelectorAll(selector).forEach((element) => { element.textContent = text; }); };
   set("[data-episode-number]", seminar.id);
   set("[data-episode-category]", seminar.category);
-  set("[data-episode-title]", seminar.title);
   set("[data-episode-status]", seminar.status);
-  set("[data-episode-note]", seminar.topicNote);
+  set("[data-episode-note]", seminar.language);
   set("[data-episode-description]", seminar.description);
   set("[data-recap-attendance]", seminar.attendance || "");
   set("[data-recap-title]", seminar.recapTitle || "");
@@ -44,7 +43,7 @@
   set("[data-host-research]", seminar.host?.research?.join(" · ") || "");
   set("[data-host-bio]", seminar.host?.bio || t("host.bio.pending"));
   if (seminar.registrationNote) set("[data-registration-note]", seminar.registrationNote);
-  document.title = `VOL. ${seminar.id} · ${seminar.title} | ${t("brand.name")}`;
+  document.title = `Vol. ${seminar.id} · ${seminar.title} | ${t("brand.name")}`;
   document.querySelector('meta[name="description"]').content = `${seminar.description} ${t("episode.meta.suffix")}`;
   document.querySelector('meta[property="og:title"]').content = document.title;
   document.querySelector('meta[property="og:description"]').content = document.querySelector('meta[name="description"]').content;

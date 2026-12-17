@@ -18,6 +18,8 @@ const outRoot = option('--output-root', root);
 const assets = path.join(root, 'dist/assets');
 const posterDisplay = { width: 900, quality: 88 };
 const posterThumbnail = { width: 560, quality: 88 };
+const knotDisplay = { width: 1480, quality: 88 };
+const knotSmall = { width: 820, quality: 88 };
 const portrait = { width: 576, height: 540, quality: 90 };
 const recap = { width: 1600, quality: 90 };
 const institution = { width: 612, height: 210 };
@@ -83,6 +85,7 @@ async function optimize(original, relative, { width, height }) {
   }
   if (logo) return webp(original, relative, institution);
   if (relative === 'scimindbin.jpg') return webp(original, relative);
+  if (relative === 'trefoil.png') return webp(original, relative, knotDisplay);
   if (relative.startsWith('posters/')) return webp(original, relative, posterDisplay);
   if (relative.startsWith('recaps/')) return webp(original, relative, recap);
   if (/^(committee|speakers)\//.test(relative)) return webp(original, relative, portrait);
@@ -119,8 +122,9 @@ async function main() {
       sourceSha256: hash(original),
       optimizedSha256: hash(optimized.data)
     };
-    if (relative.startsWith('posters/') && optimized.width > posterThumbnail.width) {
-      const thumb = await webp(original, relative, posterThumbnail);
+    const small = relative === 'trefoil.png' ? knotSmall : relative.startsWith('posters/') ? posterThumbnail : null;
+    if (small && optimized.width > small.width) {
+      const thumb = await webp(original, relative, small);
       if (thumb.data.length < optimized.data.length * 0.98) {
         const thumbTarget = 'assets/optimized/' + stem + '-thumb.webp';
         writeAsset(thumbTarget, thumb.data);
@@ -139,7 +143,7 @@ async function main() {
     console.log(`${relative}: ${original.length} -> ${entry.optimizedBytes}${thumbnail}`);
   }
   const report = {
-    policy: 'Preserve originals and aspect ratios. Generate display-sized WebP for photos, posters and recaps, with smaller poster thumbnails for archive cards. Use lossless encoding for logos and QR. Keep originals when encoding saves less than 2%.',
+    policy: 'Preserve originals and aspect ratios. Generate display-sized WebP for photos, posters, the trefoil and recaps, with smaller versions of posters and the trefoil. Use lossless encoding for logos and QR. Keep originals when encoding saves less than 2%.',
     entries
   };
   fs.mkdirSync(outRoot, { recursive: true });

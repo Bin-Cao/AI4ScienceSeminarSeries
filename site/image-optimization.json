@@ -1,5 +1,5 @@
 {
-  "policy": "Preserve originals and aspect ratios. Generate display-sized WebP for photos, posters and recaps, with smaller poster thumbnails for archive cards. Use lossless encoding for logos and QR. Keep originals when encoding saves less than 2%.",
+  "policy": "Preserve originals and aspect ratios. Generate display-sized WebP for photos, posters, the trefoil and recaps, with smaller versions of posters and the trefoil. Use lossless encoding for logos and QR. Keep originals when encoding saves less than 2%.",
   "entries": [
     {
       "source": "assets/committee/bin-cao.jpg",
@@ -435,6 +435,27 @@
       "mode": "WebP quality 90",
       "sourceSha256": "2d3bc28c8924293770549e67a962b08e46e9f3220dd40bb4f1747ef73a037df7",
       "optimizedSha256": "80f238da4f00f329582ccea1a0b01822ccb9f95b78236c72edd046c47a954db3"
+    },
+    {
+      "source": "assets/trefoil.png",
+      "target": "assets/optimized/trefoil.webp",
+      "width": 1600,
+      "height": 1280,
+      "outputWidth": 1480,
+      "outputHeight": 1184,
+      "originalBytes": 1874381,
+      "optimizedBytes": 349186,
+      "mode": "WebP quality 88",
+      "sourceSha256": "ae2fbe90e561ab3076347f238c21268269e01f802666485a8c7515ec47a643dc",
+      "optimizedSha256": "1b4e60f14c8607aa0bdcae98c9f75508757bc3291ab62d69f7f2febe1b7b7901",
+      "thumbnail": {
+        "target": "assets/optimized/trefoil-thumb.webp",
+        "width": 820,
+        "height": 656,
+        "optimizedBytes": 119044,
+        "mode": "WebP quality 88",
+        "optimizedSha256": "98605a8b5e67d02e29e19744970713a518e0fd87df3ee0ff323c3c03203d8f41"
+      }
     }
   ]
 }
