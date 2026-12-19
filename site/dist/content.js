@@ -112,6 +112,7 @@ window.SEMINAR_CONTENT = {
   committee: [
     {
       "id": "bin-cao",
+      "summary": "发起研透论坛，主导开发科学智能体干将（Ganjiang），用衍射数据识别物相、精修晶体结构。",
       "name": "曹斌",
       "englishName": "Bin Cao",
       "affiliation": "华为诺亚方舟实验室（伦敦）",
@@ -129,6 +130,7 @@ window.SEMINAR_CONTENT = {
     },
     {
       "id": "pengkun-wang",
+      "summary": "研究开放环境下的深度学习，探索如何把人工智能的基础研究用于化学、材料和芯片设计。",
       "name": "王鹏焜",
       "englishName": "Pengkun Wang",
       "affiliation": "中国科学技术大学软件学院",
@@ -145,6 +147,7 @@ window.SEMINAR_CONTENT = {
     },
     {
       "id": "jie-xiong",
+      "summary": "结合物理知识与机器学习设计金属结构材料，研究能在不同材料体系中通用的算法。",
       "name": "熊杰",
       "englishName": "Jie Xiong",
       "affiliation": "上海大学材料基因组工程研究院",
@@ -161,6 +164,7 @@ window.SEMINAR_CONTENT = {
     },
     {
       "id": "yuquan-li",
+      "summary": "研究如何用 AI 发现药物靶点、设计分子，并让自动化实验的结果指导下一轮设计。",
       "name": "黎育权",
       "englishName": "Yuquan Li",
       "affiliation": "贵州大学计算机科学与技术学院；贵州省大数据实验室（依托贵州大学）",
@@ -177,6 +181,7 @@ window.SEMINAR_CONTENT = {
     },
     {
       "id": "tong-xie",
+      "summary": "创立 MASA Lab，主导开发 DARWIN 科学大模型和 CheMiST 化学推理模型，研究材料与化学问题。",
       "name": "谢童",
       "englishName": "Tong Xie",
       "affiliation": "新南威尔士大学（UNSW Sydney）；律动造物",
@@ -196,6 +201,7 @@ window.SEMINAR_CONTENT = {
     },
     {
       "id": "mengwei-he",
+      "summary": "用原子探针层析和电子显微技术观察原子排列，结合 AI 研究材料中的短程有序结构。",
       "name": "何孟伟",
       "englishName": "Mengwei He",
       "affiliation": "澳大利亚悉尼大学／澳洲显微分析中心",
@@ -212,6 +218,7 @@ window.SEMINAR_CONTENT = {
     },
     {
       "id": "yang-liu",
+      "summary": "用几何深度学习和基础模型研究地球系统动力学，探索极端天气预报与风电功率预测。",
       "name": "刘阳",
       "englishName": "Yang Liu",
       "affiliation": "香港中文大学系统工程与工程管理学系",
@@ -227,6 +234,7 @@ window.SEMINAR_CONTENT = {
     },
     {
       "id": "rui-jiao",
+      "summary": "研究几何深度学习与生成模型，代表工作包括晶体扩散模型 DiffCSP 和三维分子预训练模型 EPT。",
       "name": "矫瑞",
       "englishName": "Rui Jiao",
       "affiliation": "清华大学计算机科学与技术系",
@@ -243,6 +251,7 @@ window.SEMINAR_CONTENT = {
     },
     {
       "id": "ruiming-zhu",
+      "summary": "用生成式 AI 设计晶体结构，结合机器学习和第一性原理计算，预测候选材料能否在实验中合成。",
       "shortBio": "朱睿明是南洋理工大学材料科学与工程学院博士后研究员，研究如何利用生成式 AI 设计晶体结构，并预测候选材料的可合成性。",
       "name": "朱睿明",
       "englishName": "Ruiming Zhu",
@@ -261,6 +270,7 @@ window.SEMINAR_CONTENT = {
     },
     {
       "id": "yizheng-wang",
+      "summary": "研究如何用神经网络求解偏微分方程，探索物理信息神经网络和算子学习在固体力学计算中的应用。",
       "name": "王一铮",
       "englishName": "Yizheng Wang",
       "affiliation": "清华大学航天航空学院工程力学系",
@@ -347,6 +357,7 @@ window.SEMINAR_CONTENT = {
   };
   const committee = {
     "bin-cao": {
+      summary: "Cao founded Unpacked Seminar and leads the development of Ganjiang, an AI agent that uses diffraction data to identify phases and refine crystal structures.",
       name: "Bin Cao", affiliation: "Huawei Noah’s Ark Lab, London", shortAffiliation: "Huawei Noah’s Ark Lab",
       title: "Research Scientist", role: "Initiator / Academic Committee",
       research: ["Scientific agents", "AI for Materials"],
@@ -354,6 +365,7 @@ window.SEMINAR_CONTENT = {
       bio: "Bin Cao is a Research Scientist at Huawei Noah’s Ark Lab in London, collaborating with Professor Jun Wang at University College London on agents and machine learning for materials science. His research spans scientific agents, crystal representation learning, and Bayesian optimization, combining physical evidence, scientific tools, and research experience to advance materials analysis and discovery.\n\nHe has published more than 20 first-author research papers in journals including Natl. Sci. Rev., Sci. Bull., and npj Comput. Mater., and at machine learning conferences including ICLR and NeurIPS. Among his contributions, WPEM has been hailed as another landmark theoretical breakthrough in powder diffraction structure refinement following the Rietveld method introduced in 1969.\n\nHe leads the development of Ganjiang, a self-learning scientific agent exploring intelligent methods for diffraction analysis, phase identification, and structure refinement."
     },
     "yang-liu": {
+      summary: "Liu uses geometric deep learning and foundation models to study Earth’s dynamics, forecast extreme weather and predict wind power output.",
       "name": "Yang Liu",
       "affiliation": "Department of Systems Engineering and Engineering Management, The Chinese University of Hong Kong",
       "shortAffiliation": "The Chinese University of Hong Kong",
@@ -365,6 +377,7 @@ window.SEMINAR_CONTENT = {
       "bio": "Yang Liu is a Postdoctoral Fellow at The Chinese University of Hong Kong, working with Professor Hong Cheng. He received his Ph.D. in the Individualized Interdisciplinary Program (Data Science and Analytics) from The Hong Kong University of Science and Technology in 2025. His research interests center on AI for weather and climate, particularly geometric deep learning and foundation models for understanding Earth-system dynamics.\n\nHis work spans equivariant neural networks for physical dynamics, global subseasonal-to-seasonal weather forecasting, and downstream weather applications, including wind power prediction and extreme weather prediction. He has published at major machine learning and AI conferences, including ICLR, ICML, NeurIPS, CVPR, WWW, and KDD, as well as in journals such as IEEE Transactions on Knowledge and Data Engineering and National Science Review."
     },
     "rui-jiao": {
+      summary: "Jiao studies geometric deep learning and generative models, including DiffCSP for crystal structures and EPT for 3D molecules.",
       "name": "Rui Jiao",
       "affiliation": "Department of Computer Science and Technology, Tsinghua University",
       "shortAffiliation": "Tsinghua University",
@@ -377,6 +390,7 @@ window.SEMINAR_CONTENT = {
       "bio": "Rui Jiao received his PhD from the Department of Computer Science and Technology at Tsinghua University, supervised by Professor Yang Liu. His research focuses on geometric deep learning and generative models, with applications of AI in materials science and life sciences.\n\nHis representative work includes the crystal diffusion model DiffCSP and the 3D molecular pretraining model EPT, published at NeurIPS and in Nature Communications, respectively. His work has received over 2,000 citations on Google Scholar. During his doctoral studies, he completed research internships at Microsoft Research Cambridge, Alibaba DAMO Academy, and Tongyi Lab. He received Tsinghua University’s Outstanding Graduate and Outstanding Doctoral Dissertation awards."
     },
     "ruiming-zhu": {
+      summary: "Zhu uses generative AI to design crystal structures and combines machine learning with first-principles calculations to predict which materials can be made in the lab.",
       "shortBio": "Zhu is a postdoctoral research fellow at Nanyang Technological University’s School of Materials Science and Engineering. He uses generative AI to design crystal structures and studies how to predict whether candidate materials can be synthesized.",
       "name": "Ruiming Zhu",
       "affiliation": "School of Materials Science and Engineering, Nanyang Technological University",
@@ -391,6 +405,7 @@ window.SEMINAR_CONTENT = {
       "bio": "Ruiming Zhu is a Postdoctoral Research Fellow at the School of Materials Science and Engineering, Nanyang Technological University (NTU), where he received his Ph.D. He previously earned a bachelor’s degree in Materials Science and Engineering from Purdue University and a master’s degree in the same field from Stanford University. His research focuses on AI-driven crystal materials design and discovery, including crystal structure generation, materials synthesizability prediction, symmetry-constrained generative AI, and the design of disordered crystalline materials.\n\nHe has developed crystal structure generation frameworks including WyCryst and Dis-GEN for intelligent materials design and high-throughput screening. By combining machine learning with first-principles calculations, he works on predicting, screening, and experimentally validating new functional materials. His research has appeared in Matter, at ICML, and in Nature and Science family journals, spanning thermoelectric materials, metal alloys, and inorganic crystals. He aims to build a closed-loop approach to AI-driven materials discovery that connects materials generation, stability assessment, and experimental validation."
     },
     "yizheng-wang": {
+      summary: "Wang studies how neural networks solve partial differential equations, with a focus on physics-informed models and operator learning in solid mechanics.",
       name: "Yizheng Wang", affiliation: "Department of Engineering Mechanics, School of Aerospace Engineering, Tsinghua University", shortAffiliation: "Tsinghua University",
       title: "PhD Student", role: "Academic Committee",
       research: ["AI for PDEs", "Computational solid mechanics"],
@@ -398,12 +413,14 @@ window.SEMINAR_CONTENT = {
       bio: "Yizheng Wang is a PhD student in Engineering Mechanics and a Future Scholar at Tsinghua University. His research connects artificial intelligence with physics-based computation (Physical AI), focusing on AI for PDEs and computational solid mechanics. He has worked as a Research Assistant with Microsoft Research AI for Science and visited Bauhaus-Universität Weimar in Germany. His work covers physics-informed neural networks, operator learning, and deep energy methods, with publications in Applied Mechanics Reviews, Nature Communications, JMPS, and CMAME. He has also contributed to an English-language monograph on scientific machine learning."
     },
     "jie-xiong": {
+      summary: "Xiong combines physics and machine learning to design structural alloys and develops algorithms that work across different classes of materials.",
       name: "Jie Xiong", affiliation: "Materials Genome Institute, Shanghai University", shortAffiliation: "Shanghai University",
       title: "Assistant Researcher; Deputy Director, Center for Materials Informatics and Data Science", role: "Academic Committee",
       research: ["AI4alloys", "Physics-guided AI"],
       bio: "Jie Xiong is an Assistant Researcher at the Materials Genome Institute of Shanghai University and Deputy Director of its Center for Materials Informatics and Data Science. His research focuses on AI-driven design of structural metallic materials and knowledge-guided general-purpose algorithms for materials. He has been selected for the Shanghai Pujiang Talent Program and received a Materials Genome Engineering Young Scientist Award. He has published more than 30 papers as first or corresponding author in journals including npj Computational Materials, Advanced Science, and Acta Materialia. He leads AI4S projects supported by national and Shanghai funding programmes, serves as secretary of the Materials Genome Engineering branch of the Chinese Materials Research Society, and is a young editorial board member of Journal of Materials Informatics and MGE Advances."
     },
     "yuquan-li": {
+      summary: "Li develops AI methods to identify drug targets and design molecules. He studies how results from automated experiments can guide the next design.",
       "name": "Yuquan Li",
       "affiliation": "School of Computer Science and Technology, Guizhou University; Guizhou Provincial Big Data Laboratory (hosted by Guizhou University)",
       "shortAffiliation": "Guizhou University",
@@ -416,12 +433,14 @@ window.SEMINAR_CONTENT = {
       "bio": "Yuquan Li is an Associate Professor and master’s supervisor at Guizhou University. He received his PhD in Cheminformatics from Lanzhou University and undertook joint training at Tencent Quantum Lab. His research focuses on AI for Science, particularly AI-driven target discovery and molecular design.\n\nTo address the challenge of a virtually limitless molecular design space and costly, slow experimental validation, he explores closed-loop scientific discovery that connects computational and experimental work through human expertise, general-purpose AI, specialized tools, and automated experimentation. His interests include large language model agents and the design of small molecules, peptides, and proteins.\n\nHis work as a principal author has appeared in Nature Machine Intelligence, The Innovation, and Advanced Science. He leads projects supported by the National Natural Science Foundation of China and other funding sources. He serves on the young editorial boards of The Innovation, iMeta, and Exploration, and as an Academic Editor of The Innovation Drug Discovery."
     },
     "tong-xie": {
+      summary: "Xie founded MASA Lab and led the development of the DARWIN scientific foundation models and CheMiST, a model for chemical reasoning.",
       name: "Tong Xie", affiliation: "UNSW Sydney; 律动造物", shortAffiliation: "UNSW Sydney · 律动造物",
       title: "Lecturer; Founder of UNSW AI4Science (MASA Lab); Founder and CEO of 律动造物", role: "Academic Committee",
       research: ["AI for Science", "RSI", "Autonomous laboratories", "Cheminformatics"],
       bio: "Tong Xie is a Lecturer at UNSW Sydney, founder of MASA Lab, and founder and CEO of 律动造物. He received his PhD from UNSW, initially working on perovskite nanomaterials. His current research focuses on scientific foundation models and AI-driven materials and chemistry research. He has led the development of DARWIN scientific foundation models and CheMiST chemical reasoning models, with work published at NeurIPS, ICML, and ICLR and in Nature and Science family journals. His awards include a Director’s Award from the U.S. Department of Energy’s Argonne National Laboratory and recognition among Australia’s NCI HPC-AI Top 10 talents."
     },
     "mengwei-he": {
+      summary: "He uses atom probe tomography, electron microscopy and AI to study how atoms arrange themselves over short distances in materials.",
       "name": "Mengwei He",
       "affiliation": "University of Sydney / Australian Centre for Microscopy and Microanalysis",
       "shortAffiliation": "University of Sydney",
@@ -434,6 +453,7 @@ window.SEMINAR_CONTENT = {
       "bio": "Mengwei He is a Postdoctoral Research Fellow at the University of Sydney, where he received his PhD in 2022. His research connects atomic-scale structural characterization of advanced materials with artificial intelligence, focusing on atom probe tomography (APT), electron microscopy, short-range order, and AI-driven materials analysis and design. His work has appeared in Nature Materials, npj Computational Materials, and Ultramicroscopy, and at AI conferences including ICCV. He has received research support from Google and NVIDIA, reviews for journals including Nature Communications, and has experience in interdisciplinary collaboration and student supervision."
     },
     "pengkun-wang": {
+      summary: "Wang studies how deep learning models handle unfamiliar conditions, with applications in chemistry, materials science and chip design.",
       "name": "Pengkun Wang",
       "affiliation": "School of Software Engineering, University of Science and Technology of China",
       "shortAffiliation": "USTC",

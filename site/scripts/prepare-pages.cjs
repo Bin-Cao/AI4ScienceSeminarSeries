@@ -19,7 +19,7 @@ function publishedFiles(dist) {
     if (!/\.(html|css|js)$/.test(name)) continue;
     const text = fs.readFileSync(path.join(dist, name), 'utf8');
     for (const [, file] of text.matchAll(/(?:src|href)\s*=\s*["'](?:\.\.?\/)*([\w-]+\.(?:css|js))\b/g)) files.add(file);
-    for (const [asset] of text.matchAll(/\bassets\/[\w/-]+\.(?:avif|webp|png|jpe?g|svg|woff2)\b/g)) files.add(asset);
+    for (const [asset] of text.matchAll(/\bassets\/[\w/-]+\.(?:avif|webp|png|jpe?g|svg|woff2|mp4)\b/g)) files.add(asset);
   }
   return files;
 }

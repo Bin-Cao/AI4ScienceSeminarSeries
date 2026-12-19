@@ -14,6 +14,7 @@ poster/
 /cover/
 /.cover-build-*/
 /site/.pages/
+/site/dist/assets/film/unpacked-seminar-poster.png
 
 # Local metadata and the preserved history of the former nested Site checkout.
 .DS_Store

@@ -104,6 +104,122 @@
       feature.setAttribute("aria-labelledby", "next-empty-title");
     }
   }
+  const film = document.querySelector("#forum-film");
+  if (film) {
+    const stage = document.querySelector(".film-stage");
+    const trigger = stage.querySelector(".film-link");
+    const progress = stage.querySelector(".film-progress");
+    const toggle = document.querySelector(".film-toggle");
+    const sound = document.querySelector(".film-sound");
+    const panel = document.querySelector("#film-dialog");
+    const error = panel.querySelector(".film-error");
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = navigator.connection;
+    let requested = !motion.matches && !connection?.saveData;
+    let visible = false;
+    film.muted = true;
+    toggle.hidden = sound.hidden = false;
+    error.querySelector("a").href = trigger.href;
+
+    const controls = () => {
+      const active = !film.paused;
+      const label = t(active ? "film.pause" : "film.play");
+      toggle.setAttribute("aria-label", label);
+      toggle.title = label;
+      toggle.querySelector("use").setAttribute("href", active ? "#i-pause" : "#i-play");
+      sound.querySelector("use").setAttribute("href", film.muted ? "#i-muted" : "#i-volume");
+      sound.querySelector("span").textContent = t(film.muted ? "film.listen" : "film.mute");
+    };
+    function play() {
+      if (!film.src || film.error) {
+        const small = matchMedia("(max-width: 760px)").matches || connection?.saveData || /2g|3g/.test(connection?.effectiveType);
+        film.src = small ? film.dataset.mobile : trigger.href;
+      }
+      film.play().catch((reason) => {
+        // In low-power mode a browser may require an explicit tap.
+        if (reason.name === "NotAllowedError" && !panel.open) requested = false;
+        controls();
+      });
+    }
+    function sync() {
+      if (panel.open) {
+        if (document.hidden) film.pause();
+        return;
+      }
+      const active = requested && visible && !document.hidden && !document.querySelector("dialog[open]");
+      film.autoplay = active;
+      if (active && film.paused) play();
+      if (!active) film.pause();
+    }
+    film.addEventListener("play", controls);
+    film.addEventListener("pause", controls);
+    film.addEventListener("volumechange", controls);
+    film.addEventListener("timeupdate", () => {
+      if (film.duration) progress.style.transform = "scaleX(" + film.currentTime / film.duration + ")";
+    });
+    film.addEventListener("error", () => {
+      requested = false;
+      error.hidden = false;
+      controls();
+    });
+    toggle.addEventListener("click", () => {
+      requested = film.paused;
+      sync();
+    });
+    sound.addEventListener("click", () => {
+      film.muted = !film.muted;
+      if (!film.muted) {
+        film.currentTime = 0;
+        requested = true;
+        play();
+      }
+    });
+
+    // Keep the same decoder and buffered data when expanding the film.
+    trigger.addEventListener("click", (event) => {
+      if (!panel.showModal || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      error.hidden = true;
+      panel.showModal();
+      panel.scrollTop = 0;
+      panel.querySelector(".film-screen").append(film);
+      film.autoplay = film.loop = false;
+      film.controls = true;
+      if (film.muted || film.ended) film.currentTime = 0;
+      film.muted = false;
+      play();
+    });
+    panel.querySelector(".film-close").addEventListener("click", () => panel.close());
+    panel.addEventListener("click", (event) => {
+      if (event.target !== panel) return;
+      const rect = panel.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) panel.close();
+    });
+    panel.addEventListener("close", () => {
+      film.pause();
+      film.muted = film.loop = true;
+      film.controls = false;
+      stage.prepend(film);
+      panel.querySelector("details").open = false;
+      trigger.focus({ preventScroll: true });
+      sync();
+    });
+    motion.addEventListener("change", () => { if (motion.matches) { requested = false; sync(); } });
+    document.addEventListener("visibilitychange", sync);
+    window.addEventListener("pagehide", () => film.pause());
+    window.addEventListener("pageshow", sync);
+    new MutationObserver(sync).observe(document.querySelector("#info-dialog"), { attributeFilter: ["open"] });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting && entry.intersectionRatio >= .2;
+        sync();
+      }, { threshold: .2 }).observe(stage);
+    } else visible = true;
+    controls();
+    sync();
+  }
+
   const archive = document.querySelector("#past-sessions");
   if (archive) {
     document.querySelector("#past-count").textContent = past.length;
@@ -199,7 +315,8 @@
           play.dataset.icon = String(playing);
           play.innerHTML = icon(playing ? "pause" : "play");
         }
-        if (!playing || !onScreen || navigation.hidden || document.hidden || hovering || archive.contains(document.activeElement)) return;
+        if (!playing || !onScreen || navigation.hidden || document.hidden || hovering ||
+            document.querySelector("dialog[open]") || archive.contains(document.activeElement)) return;
         timer = setTimeout(() => {
           scrollArchive(archive.scrollLeft >= archive.scrollWidth - archive.clientWidth - 2 ? "start" : 1);
           schedule();
@@ -218,6 +335,8 @@
       archive.parentElement.addEventListener("focusout", () => setTimeout(schedule, 0));
       archive.addEventListener("scroll", schedule, { passive: true });
       document.addEventListener("visibilitychange", schedule);
+      const dialogObserver = new MutationObserver(schedule);
+      document.querySelectorAll("dialog").forEach((panel) => dialogObserver.observe(panel, { attributeFilter: ["open"] }));
       motion.addEventListener("change", () => { playing = !motion.matches; schedule(); });
       new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; schedule(); }).observe(archive);
       new ResizeObserver(() => { updateArrows(); schedule(); }).observe(archive);
@@ -225,15 +344,21 @@
     }
     updateArrows();
   }
-  if (document.querySelector("#committee-grid")) {
-    document.querySelector("#committee-grid").innerHTML = content.committee.filter(Boolean).map((member) => `<article class="committee-member confirmed-member" data-member-id="${escapeHTML(member.id)}">
+  const committee = document.querySelector("#committee-grid");
+  if (committee) {
+    const members = content.committee.filter(Boolean);
+    const profileControl = (member) => `type="button" data-member="${escapeHTML(member.id)}" aria-haspopup="dialog" aria-controls="info-dialog"`;
+    document.querySelector("#committee-roster").innerHTML = members.map((member) =>
+      `<li><button ${profileControl(member)}>${escapeHTML(member.name)}</button></li>`
+    ).join("");
+    committee.innerHTML = members.map((member) => `<article class="committee-member" data-member-id="${escapeHTML(member.id)}">
       <div class="committee-avatar">${person(member.avatar, member.name)}</div>
       <div class="member-details">
-      <h3>${escapeHTML(member.name)}${member.name !== member.englishName ? `<span class="member-english">${escapeHTML(member.englishName)}</span>` : ""}</h3>
-      <p class="member-affiliation">${escapeHTML(member.shortAffiliation || member.affiliation)}</p>
-      <p class="member-research">${member.research.map((field) => `<span>${escapeHTML(field)}</span>`).join(" ")}</p>
-      <div class="member-actions"><button class="profile-button" data-member="${escapeHTML(member.id)}" aria-haspopup="dialog" aria-label="${escapeHTML(t("profile.aria", { name: member.name }))}">${t("profile.view")}</button></div>
+        <h3>${escapeHTML(member.name)}${member.name !== member.englishName ? `<span class="member-english" lang="en">${escapeHTML(member.englishName)}</span>` : ""}</h3>
+        <p class="member-affiliation">${escapeHTML(member.shortAffiliation || member.affiliation)}</p>
       </div>
+      <p class="member-summary">${escapeHTML(member.summary || member.shortBio || member.research.join(" · "))}</p>
+      <button ${profileControl(member)} class="profile-button" aria-label="${escapeHTML(t("profile.aria", { name: member.name }))}"><span>${t("profile.view")}</span></button>
     </article>`).join("");
   }
   if (document.querySelector(".founder-section")) {
@@ -315,7 +440,7 @@
       }));
     }
   }
-  document.querySelectorAll(".episode-detail, .episode-person-bio, .archive-speaker-bio").forEach(keepLineEnds);
+  document.querySelectorAll(".episode-detail, .episode-person-bio, .archive-speaker-bio, .member-summary").forEach(keepLineEnds);
 
   function showDialog(eyebrow, title, body, actions) {
     document.querySelector("#dialog-eyebrow").textContent = eyebrow;

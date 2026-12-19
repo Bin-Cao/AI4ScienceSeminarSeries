@@ -134,15 +134,28 @@
     {
       "source": "assets/favicon.svg",
       "target": "assets/optimized/favicon.svg",
-      "width": 32,
-      "height": 32,
-      "outputWidth": 32,
-      "outputHeight": 32,
-      "originalBytes": 277,
-      "optimizedBytes": 267,
+      "width": 64,
+      "height": 64,
+      "outputWidth": 64,
+      "outputHeight": 64,
+      "originalBytes": 660,
+      "optimizedBytes": 630,
       "mode": "pixel-verified SVG minification",
-      "sourceSha256": "c84ae8395c8295d5ca9a9f66258da39f8389a0a19039180fdd39859263c67d24",
-      "optimizedSha256": "891b1469cf17ed1c27e88533a254fcd97f992321c48bb7221379de0ebfba465b"
+      "sourceSha256": "2b4260a4205c3b22099c3268445f160c48beb4622a1b4171864e1f5ef1d1f29b",
+      "optimizedSha256": "736c9a4f5398b4d46f46372f8997832eb9acd303f97dbce9c0732d483e06201f"
+    },
+    {
+      "source": "assets/film/unpacked-seminar-poster.png",
+      "target": "assets/optimized/film/unpacked-seminar-poster.webp",
+      "width": 1920,
+      "height": 1080,
+      "outputWidth": 640,
+      "outputHeight": 360,
+      "originalBytes": 2127907,
+      "optimizedBytes": 11320,
+      "mode": "WebP quality 75",
+      "sourceSha256": "078f1b87b4fcf0f294bc2a5e45af22fe10646285b729bea238454851b9a59095",
+      "optimizedSha256": "8ca2e129601dcc89c4d325b5ec47729c9e0305a47fd0b1b11972f25034b967d6"
     },
     {
       "source": "assets/institutions/cuhk.svg",
@@ -438,6 +451,14 @@
         "optimizedBytes": 9931,
         "mode": "AVIF quality 42",
         "optimizedSha256": "c3808a741e6c7dc310844700debc726a6502bc323c4c9f590c11512c9bf841cf"
+      },
+      "mark": {
+        "target": "assets/optimized/trefoil-mark.webp",
+        "width": 144,
+        "height": 144,
+        "optimizedBytes": 6808,
+        "mode": "WebP quality 82",
+        "optimizedSha256": "cade7b022b510d5cb7d5dbf46be06d14b5c33bd289ef5dfa82404d10042fe954"
       }
     }
   ]

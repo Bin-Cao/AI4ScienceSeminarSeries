@@ -359,7 +359,8 @@
   });
   motion.addEventListener("change", () => { if (motion.matches) { playing = false; sync(); } });
   document.addEventListener("visibilitychange", sync);
-  new MutationObserver(sync).observe(document.querySelector("#info-dialog"), { attributeFilter: ["open"] });
+  const dialogObserver = new MutationObserver(sync);
+  document.querySelectorAll("dialog").forEach((panel) => dialogObserver.observe(panel, { attributeFilter: ["open"] }));
   new ResizeObserver(() => resize()).observe(canvas);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;

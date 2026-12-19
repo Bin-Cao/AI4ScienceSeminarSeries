@@ -179,8 +179,7 @@ p { text-wrap: pretty; }
 }
 .header-inner { height: calc(var(--header) - 1px); gap: 28px; justify-content: space-between; }
 .brand { flex: none; gap: 12px; color: var(--ink); width: fit-content; }
-.brand-mark { width: 63px; height: auto; color: var(--forest); }
-.brand-mark text { font-family: "Noto Serif SC Display", "Songti SC", SimSun, serif; }
+.brand-mark { width: 62px; height: auto; flex: none; }
 .brand-type {
   display: grid;
   padding-top: 4px;

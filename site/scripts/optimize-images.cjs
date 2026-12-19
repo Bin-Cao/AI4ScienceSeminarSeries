@@ -87,6 +87,7 @@ async function optimize(original, relative, { width, height }) {
   if (logo) return webp(original, relative, institution);
   if (relative === 'scimindbin.jpg') return webp(original, relative);
   if (relative === 'trefoil.png') return webp(original, relative, knotDisplay);
+  if (relative.startsWith('film/')) return webp(original, relative, { width: 640, quality: 75 });
   if (relative.startsWith('posters/')) return webp(original, relative, posterDisplay);
   if (relative.startsWith('recaps/')) return webp(original, relative, recap);
   if (/^(committee|speakers)\//.test(relative)) return webp(original, relative, portrait);
@@ -158,7 +159,16 @@ async function main() {
       entry.avif = await avif('', posterDisplay.width, 50);
       if (entry.thumbnail) entry.thumbnail.avif = await avif('-thumb', posterThumbnail.width, 50);
     }
-    if (relative === 'trefoil.png') entry.preview = await avif('-preview', 440, 42);
+    if (relative === 'trefoil.png') {
+      entry.preview = await avif('-preview', 440, 42);
+      // Trim the transparent side margins for a square navigation mark.
+      const target = 'assets/optimized/trefoil-mark.webp';
+      const { data, info } = await sharp(original).resize(144, 144, { fit: 'cover' })
+        .webp({ quality: 82, alphaQuality: 74, effort: 6, smartSubsample: true }).toBuffer({ resolveWithObject: true });
+      writeAsset(target, data);
+      entry.mark = { target, width: info.width, height: info.height, optimizedBytes: data.length,
+        mode: 'WebP quality 82', optimizedSha256: hash(data) };
+    }
     entries.push(entry);
     const thumbnail = entry.thumbnail ? ` (thumbnail: ${entry.thumbnail.optimizedBytes})` : '';
     console.log(`${relative}: ${original.length} -> ${entry.optimizedBytes}${thumbnail}`);
